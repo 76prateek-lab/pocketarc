@@ -47,8 +47,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      # Firefox keeps sound suspended when there is no output device, so give it a silent one.
-      - if: matrix.browser == 'firefox'
+      # Browsers can keep sound suspended when there is no output device, so give them a silent one.
+      - if: matrix.browser != 'chromium'
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q pulseaudio pulseaudio-utils

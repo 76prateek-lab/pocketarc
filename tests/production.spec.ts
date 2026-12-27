@@ -1,7 +1,11 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
 import { disablePublicCatalog } from './catalogTestUtils'
 
 test.beforeEach(async ({ page }) => disablePublicCatalog(page))
+
+const homebrewRom = resolve('public/catalog/roms/jsmolka-hello.gba')
 
 test('explains an address that does not exist, and names each page', async ({ page }) => {
   await page.goto('/no-such-page')
@@ -27,4 +31,20 @@ test('sends the security policy, and pages work under it', async ({ page, reques
     await expect(page.getByRole('heading', { level: 1 }).or(page.getByRole('heading', { name: 'Your shelf' })).first()).toBeVisible()
   }
   expect(blocked).toEqual([])
+})
+
+// Some WebKit builds and older Safari versions have no MediaRecorder, which EmulatorJS assumes exists.
+test('starts a game in a browser that cannot record the screen', async ({ page }) => {
+  test.setTimeout(60_000)
+  test.skip(!existsSync(homebrewRom), 'The homebrew test game is not in the catalog.')
+  await page.addInitScript(() => { Reflect.deleteProperty(window, 'MediaRecorder') })
+  await page.goto('/app')
+  await page.locator('input[type="file"]').setInputFiles(homebrewRom)
+  await page.getByLabel('Games on your shelf').getByRole('link', { name: /Jsmolka Hello/ }).click()
+  await page.getByRole('link', { name: 'Start playing' }).click()
+  const frame = page.frameLocator('iframe[title="Jsmolka Hello emulator"]')
+  await frame.getByText('Start Game').click()
+  await expect(frame.locator('canvas')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByText('Playing', { exact: true })).toBeAttached()
+  await expect(page.getByText('The game did not start')).toHaveCount(0)
 })

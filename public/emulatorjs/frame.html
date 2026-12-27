@@ -20,6 +20,10 @@
           if (/wake lock.*(denied|not allowed)/i.test(text)) return;
           notify('error', text);
         };
+        // EmulatorJS builds its recording menu even though PocketArc hides it, and stops the game
+        // if the browser has no MediaRecorder. This one supports no formats, so nothing is recorded.
+        if (!('MediaRecorder' in window)) window.MediaRecorder = class { static isTypeSupported() { return false; } };
+
         window.addEventListener('error', (event) => reportRuntimeError(event.message));
         window.addEventListener('unhandledrejection', (event) => reportRuntimeError(event.reason?.message));
         window.addEventListener('message', (event) => {
