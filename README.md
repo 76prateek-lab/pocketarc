@@ -27,7 +27,7 @@ set under `public/catalog/roms/`.
 
 PocketArc is ready for a static GitHub-to-Cloudflare Pages deployment. Use
 production branch `main`, build command `npm run build`, and output directory
-`dist`. No environment variables, redirects, Workers, or Pages Functions are
+`dist`. Security headers come from `public/_headers`. No environment variables, redirects, Workers, or Pages Functions are
 required.
 
 See the beginner-friendly [Cloudflare Pages deployment guide](docs/CLOUDFLARE_PAGES.md)

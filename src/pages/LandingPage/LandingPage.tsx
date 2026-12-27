@@ -10,8 +10,10 @@ import { useShell } from '@/hooks/useSettings'
 import { routes } from '@/routes/routes'
 import { settingsService } from '@/services/settingsService'
 import styles from './LandingPage.module.css'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export function LandingPage() {
+  usePageTitle(undefined)
   const saved = useShell()
   const [picked, setPicked] = useState<HandheldShell>()
   const shell = picked ?? saved

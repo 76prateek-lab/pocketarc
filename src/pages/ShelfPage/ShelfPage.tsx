@@ -11,8 +11,10 @@ import { useGameImport } from '@/hooks/useGameImport'
 import { useGames } from '@/hooks/useGames'
 import type { Game } from '@/types/game'
 import styles from './ShelfPage.module.css'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export function ShelfPage({ games: providedGames }: { games?: Game[] }) {
+  usePageTitle('Shelf')
   const storedGames = useGames()
   const games = providedGames ?? storedGames
   const { dragging, dropProps, importFiles, imports, inputRef, pickFiles } = useGameImport()

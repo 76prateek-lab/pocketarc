@@ -1,7 +1,8 @@
+import { AppErrorBoundary } from '@/components/AppErrorBoundary'
 import { AppRouter } from '@/routes/router'
 
 export function App() {
-  return <AppRouter />
+  return <AppErrorBoundary><AppRouter /></AppErrorBoundary>
 }
 
 export default App

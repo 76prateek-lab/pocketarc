@@ -5,8 +5,10 @@ import { ButtonLink, EmptyState, Skeleton } from '@/components/ui'
 import { useGames } from '@/hooks/useGames'
 import { routes } from '@/routes/routes'
 import styles from './SavesPage.module.css'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export function SavesPage() {
+  usePageTitle('Saves')
   const games = useGames()
   const recent = games && [...games].sort((a, b) => (b.lastPlayedAt ?? 0) - (a.lastPlayedAt ?? 0) || a.title.localeCompare(b.title))
   return <main className={styles.page}>

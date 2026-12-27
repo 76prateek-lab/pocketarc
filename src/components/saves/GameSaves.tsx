@@ -50,8 +50,8 @@ export function GameSaves({ game }: { game: Game }) {
       </div>
       <div className={styles.actions}>
         <input ref={input} hidden type="file" accept=".sav,application/octet-stream" onChange={choose}/>
-        <Button aria-label={`Import a .sav file for ${game.title}`} onClick={() => input.current?.click()}><FileUp size={18} aria-hidden="true"/>Import .sav</Button>
-        {save && <Button aria-label={`Export the .sav file for ${game.title}`} onClick={() => void run(() => exportSaveFile(game.id, game.fileName), 'Save exported.')}><Download size={18} aria-hidden="true"/>Export .sav</Button>}
+        <Button aria-label={`Import .sav for ${game.title}`} onClick={() => input.current?.click()}><FileUp size={18} aria-hidden="true"/>Import .sav</Button>
+        {save && <Button aria-label={`Export .sav for ${game.title}`} onClick={() => void run(() => exportSaveFile(game.id, game.fileName), 'Save exported.')}><Download size={18} aria-hidden="true"/>Export .sav</Button>}
       </div>
     </div>
     {states.length > 0 && <ul className={styles.slots} aria-label={`Save slots for ${game.title}`}>{states.map((state) => <SaveSlot

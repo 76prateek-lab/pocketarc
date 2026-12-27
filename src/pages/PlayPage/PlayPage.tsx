@@ -17,10 +17,12 @@ import { useShell } from '@/hooks/useSettings'
 import { useSaveStates } from '@/hooks/useSaves'
 import { routes } from '@/routes/routes'
 import styles from './PlayPage.module.css'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export function PlayPage() {
   const { gameId } = useParams()
   const game = useGame(gameId)
+  usePageTitle(game === null ? 'Game not found' : game && `Playing ${game.title}`)
   const size = usePlaySize()
   const session = usePlaySession(game, size.toggle)
   const hasQuickSave = useSaveStates(gameId).some((state) => state.slot === 'quick')

@@ -7,6 +7,7 @@ const WIDTHS = [320, 360, 375, 390, 430, 480, 600, 768, 1024, 1200, 1400, 1920]
 
 test('has no horizontal overflow and preserves keyboard focus across the production width matrix', async ({ page }) => {
   await page.goto('/settings')
+  await expect(page.getByRole('radio', { name: 'Graphite' })).toBeVisible()
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: width < 600 ? 844 : 1000 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${width}px viewport should not overflow`).toBe(true)
@@ -31,6 +32,7 @@ test('handles a larger local library without losing search responsiveness', asyn
 test('keeps interactive mobile controls at least 44 CSS pixels', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.use.isMobile, 'Touch-target audit runs in mobile projects.')
   await page.goto('/settings')
+  await expect(page.getByRole('radio', { name: 'Graphite' })).toBeVisible()
   const controls = page.locator('button:visible, a:visible, input:visible, select:visible')
   const count = await controls.count()
   for (let index = 0; index < count; index += 1) {

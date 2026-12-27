@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { routes } from '@/routes/routes'
 import styles from './LegalPage.module.css'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 const EFFECTIVE_DATE = 'December 27, 2026'
 
@@ -212,15 +213,16 @@ export function PrivacyPage() {
 }
 
 function LegalDocument({ children, summary, title }: { children: ReactNode; summary: string; title: string }) {
+  usePageTitle(title)
   return <main className={styles.page}>
     <header><h1 className="display-large">{title}</h1><p>{summary}</p><p className={styles.effective}>Effective {EFFECTIVE_DATE}</p></header>
     {children}
-    <aside className={styles.local}><strong>Your library stays local</strong><p>Imported ROMs, saves, screenshots, and settings remain in this browser unless you explicitly export them.</p></aside>
+    <aside className={styles.local} aria-label="Your library stays local"><strong>Your library stays local</strong><p>Imported ROMs, saves, screenshots, and settings remain in this browser unless you explicitly export them.</p></aside>
   </main>
 }
 
 function ImportantNotice({ children, title }: { children: ReactNode; title: string }) {
-  return <aside className={styles.important}><h2>{title}</h2><p>{children}</p></aside>
+  return <aside className={styles.important} aria-label={title}><h2>{title}</h2><p>{children}</p></aside>
 }
 
 function LegalSection({ children, title }: { children: ReactNode; title: string }) {

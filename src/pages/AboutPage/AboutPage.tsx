@@ -6,12 +6,14 @@ import { ButtonLink } from '@/components/ui'
 import { useShell } from '@/hooks/useSettings'
 import { routes } from '@/routes/routes'
 import styles from './AboutPage.module.css'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 const [game] = SAMPLE_GAMES
 const IS = ['A private shelf for games you are entitled to use', 'An app you can install and use offline', 'Playable with a keyboard, touch keys or a controller', 'An independent portfolio and educational project']
 const IS_NOT = ['A marketplace, or a way to find games elsewhere', 'A cloud gaming or streaming service', 'An account, tracking or advertising service', 'An official Nintendo or rights-holder product']
 
 export function AboutPage() {
+  usePageTitle('About')
   return <main className={styles.page}>
     <section className={styles.hero}>
       <div><h1 className="display-large">A handheld that lives in your browser</h1><p>PocketArc keeps your Game Boy Advance games on a shelf, plays them, and remembers where you stopped. It is an independent project, made to see how good that can feel on the web.</p><ButtonLink to={routes.shelf}>Open your shelf</ButtonLink></div>

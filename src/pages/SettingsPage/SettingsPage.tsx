@@ -15,8 +15,10 @@ import { SMALL_PHONE } from '@/input/touchLayout'
 import { routes } from '@/routes/routes'
 import { DEFAULT_APP_SETTINGS } from '@/services/settingsService'
 import styles from './SettingsPage.module.css'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export function SettingsPage() {
+  usePageTitle('Settings')
   const { change, notice, set, settings } = useSettingsEditor()
   const [controller, setController] = useState<string>()
   const [arranging, setArranging] = useState(false)

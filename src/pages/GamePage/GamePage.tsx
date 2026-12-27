@@ -17,11 +17,13 @@ import { formatBytes } from '@/utils/formatBytes'
 import { formatLastPlayed } from '@/utils/formatDate'
 import { formatDuration } from '@/utils/formatDuration'
 import styles from './GamePage.module.css'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export function GamePage({ game: providedGame }: { game?: Game }) {
   const { gameId } = useParams()
   const storedGame = useGame(providedGame ? undefined : gameId)
   const game = providedGame ?? storedGame
+  usePageTitle(game === null ? 'Game not found' : game?.title)
   if (game === undefined) return <GamePageSkeleton/>
   if (!game) return <main className={styles.notFound}><h1 className="display-medium">Game not found</h1><p>It may have been deleted from this device.</p><ButtonLink to={routes.shelf}>Back to the shelf</ButtonLink></main>
   return <GameDetails game={game}/>

@@ -18,7 +18,7 @@ Enter these exact values when Cloudflare asks how to build the project:
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Environment variables | None required |
-| Node version | `22.16.0` from `.node-version` |
+| Node version | `22.22.2` from `.node-version` |
 
 The framework preset is only a convenience. The build command and output
 directory above are the settings that matter.
@@ -177,3 +177,17 @@ limit before adding future trial ROMs.
 - [SPA routing behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/)
 - [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
 - [Pages limits](https://developers.cloudflare.com/pages/platform/limits/)
+
+## Security headers and checks
+
+`public/_headers` sets the Content Security Policy and related headers.
+`vite preview` sends the same headers, so the browser tests run under the real
+policy. The emulator frame has its own, looser policy because the mGBA core
+runs generated scripts; keep that exception under `/emulatorjs/*` only.
+
+GitHub Actions runs `.github/workflows/checks.yml` on every pull request: types,
+lint, unit tests, the production build, and Playwright in Chromium, Firefox and
+WebKit. Cloudflare builds do not wait for it, so merge only when it is green.
+
+If you move to a custom domain, change the `og:url` and `og:image` addresses in
+`index.html`.

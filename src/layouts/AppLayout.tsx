@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
 import { AppHeader } from './AppHeader'
 import { PwaNotifications } from '@/components/pwa/PwaNotifications'
@@ -16,7 +17,7 @@ export function AppLayout() {
       <LaunchLastGame />
       <a className={styles.skipLink} href="#main-content">Skip to content</a>
       <AppHeader />
-      <div id="main-content" className={styles.content}><Outlet /></div>
+      <div id="main-content" className={styles.content}><Suspense fallback={<main aria-busy="true" aria-label="Loading" />}><Outlet /></Suspense></div>
       <AppFooter />
       <MobileNavigation />
       <PwaNotifications />
