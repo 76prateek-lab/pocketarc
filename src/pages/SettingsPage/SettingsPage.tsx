@@ -33,7 +33,7 @@ export function SettingsPage() {
     <header><h1 className="display-large">Settings</h1><p>Changes save by themselves and stay on this device.</p></header>
     <Section title="Look">
       <ShellPicker value={appearance.shell} onChange={(shell) => void set('appearance', 'shell', shell)}/>
-      <SelectRow label="Color theme" detail="Light, dark, or the same as your device." value={appearance.theme} options={[['system', 'Same as device'], ['light', 'Light'], ['dark', 'Dark']]} onChange={(value) => void set('appearance', 'theme', value)}/>
+      <SelectRow label="Color theme" detail="Light, dark, or the same as your device." value={appearance.theme} options={[['light', 'Light'], ['dark', 'Dark'], ['system', 'Same as device']]} onChange={(value) => void set('appearance', 'theme', value)}/>
     </Section>
     <Section title="Playing">
       <SwitchRow label="Launch last game" detail="Opens the game you played last when PocketArc starts." checked={general.launchLastGame} onChange={(value) => void set('general', 'launchLastGame', value)}/>

@@ -30,7 +30,7 @@ test('validates, persists, and resets application settings', async ({ page }) =>
   await page.getByRole('button', { name: 'Reset settings' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Reset settings' }).click()
   await expect(page.getByRole('radio', { name: 'Graphite' })).toBeChecked()
-  await expect(page.getByRole('combobox', { name: 'Color theme' })).toHaveValue('system')
+  await expect(page.getByRole('combobox', { name: 'Color theme' })).toHaveValue('light')
   await expect(page.getByRole('switch', { name: 'Launch last game' })).not.toBeChecked()
   await expect(page.getByRole('switch', { name: 'Smooth filtering' })).toBeChecked()
 

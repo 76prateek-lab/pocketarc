@@ -20,7 +20,7 @@ play. `tokens.test.ts` checks text and control contrast in both themes.
 The player's shell color comes from `appearance.shell`. Put `data-shell` on
 anything made of the shell and use `--body`, `--print` and `--print-focus`.
 
-PocketArc supports `system`, `light`, and `dark` appearance settings. Dark mode
+PocketArc supports `light` (the default), `dark`, and `system` appearance settings. Dark mode
 uses the same semantic color and elevation tokens through the
 `data-theme="dark"` root attribute; components must not introduce a separate
 dark-mode visual language. IndexedDB is the source of truth, while a small
