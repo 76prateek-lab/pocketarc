@@ -36,7 +36,7 @@ jobs:
       matrix:
         include:
           - { name: Chromium, browser: chromium, projects: --project=desktop-chromium --project=tablet-chromium --project=mobile-chromium }
-          - { name: Firefox, browser: firefox, projects: --project=desktop-firefox }
+          - { name: Firefox, browser: firefox, projects: --project=desktop-firefox --headed, run: xvfb-run -a }
           - { name: WebKit, browser: webkit, projects: --project=desktop-webkit --project=iphone-webkit --project=ipad-webkit }
     name: ${{ matrix.name }}
     steps:
@@ -47,7 +47,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npx playwright test ${{ matrix.projects }} --retries=1
+      # Firefox only gets software WebGL with a display, so it runs in a virtual one.
+      - run: ${{ matrix.run }} npx playwright test ${{ matrix.projects }} --retries=1
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

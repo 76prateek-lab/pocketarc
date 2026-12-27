@@ -14,7 +14,8 @@ export default defineConfig({
     },
     {
       name: 'desktop-firefox',
-      use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 1000 } },
+      // The emulator draws with WebGL. Machines without a graphics card, such as CI, need it forced on.
+      use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 1000 }, launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } } },
     },
     {
       name: 'desktop-webkit',
