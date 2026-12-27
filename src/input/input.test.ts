@@ -30,6 +30,29 @@ describe('unified input', () => {
     expect(events).toEqual(['A:true', 'B:true', 'A:false', 'B:false'])
   })
 
+  it('reports the held keys from every source and clears them on release', () => {
+    const manager = new InputManager(vi.fn(), vi.fn()); const changed = vi.fn()
+    manager.subscribeHeld(changed)
+    manager.touch('A', true, 1); manager.touch('A', true, 2); manager.touch('UP', true, 3)
+    expect([...manager.heldSnapshot()].sort()).toEqual(['A', 'UP'])
+    expect(changed).toHaveBeenCalledTimes(2)
+    manager.stop()
+    expect(manager.heldSnapshot().size).toBe(0)
+  })
+
+  it('leaves keys to menus and focused buttons', () => {
+    const events: string[] = []
+    document.body.innerHTML = '<button id="b">Mute</button><div role="dialog"><button id="d">Resume</button></div>'
+    const keyboard = new KeyboardInput(DEFAULT_KEYBOARD_MAPPING, (action, pressed) => events.push(`${action}:${pressed}`))
+    keyboard.start()
+    const press = (id: string, code: string, key: string) => { const event = new KeyboardEvent('keydown', { code, key, bubbles: true, cancelable: true }); document.getElementById(id)?.dispatchEvent(event); return event.defaultPrevented }
+    expect(press('b', 'Enter', 'Enter')).toBe(false)
+    expect(press('d', 'KeyM', 'm')).toBe(false)
+    expect(press('b', 'KeyX', 'x')).toBe(true)
+    keyboard.stop(); document.body.innerHTML = ''
+    expect(events).toEqual(['A:true', 'A:false'])
+  })
+
   it('releases every held action when the window loses focus', async () => {
     const events: string[] = []
     const manager = new InputManager((action, pressed) => events.push(`${action}:${pressed}`), vi.fn())

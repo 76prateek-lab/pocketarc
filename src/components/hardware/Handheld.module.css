@@ -1,0 +1,151 @@
+/* 100 units wide and 58 high with the cartridge. One em is 1% of the container. */
+.container {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.handheld {
+  position: relative;
+  width: 100em;
+  height: 52em;
+  margin-top: 6em;
+  font-size: 1cqw;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  border-radius: 9em 9em 15em 15em / 9em 9em 20em 20em;
+  background: var(--body);
+  box-shadow: inset 0 0.25em 0 rgb(255 255 255 / 20%), inset 0 -0.7em 0.4em -0.2em rgb(0 0 0 / 32%), var(--lift-shell);
+}
+
+.shoulder {
+  position: absolute;
+  top: -1.5em;
+  width: 19em;
+  height: 6em;
+}
+
+/* Only the top edge shows, so the press area reaches above it. */
+.shoulder::before { position: absolute; inset: -2.5em 0 0; content: ''; }
+.leftShoulder { left: 4.5em; border-radius: 6em 2.4em 0 0; }
+.rightShoulder { right: 4.5em; border-radius: 2.4em 6em 0 0; }
+
+.slot {
+  position: absolute;
+  top: -5.2em;
+  left: 50%;
+  width: 18em;
+  height: 9em;
+  clip-path: inset(-10em -2em 0);
+  transform: translateX(-50%);
+}
+
+.slot::after {
+  position: absolute;
+  right: 1.3em;
+  bottom: 3.8em;
+  left: 1.3em;
+  height: 0.5em;
+  background: linear-gradient(transparent, rgb(0 0 0 / 45%));
+  content: '';
+}
+
+.slot[data-empty]::after { display: none; }
+.slot[data-empty]::before { position: absolute; top: 4.5em; right: 1em; left: 1em; height: 0.7em; border-radius: 0.3em 0.3em 0 0; background: var(--key-lo); content: ''; }
+.cartridge { position: absolute; top: 0.4em; left: 50%; margin-left: -6em; font-size: 1.32em; }
+.slotIn { position: absolute; inset: 0; animation: slot-in 320ms var(--motion-swift); }
+
+@keyframes slot-in {
+  from { transform: translateY(-6em); }
+  80% { transform: translateY(0.35em); }
+  to { transform: none; }
+}
+
+.bezel {
+  position: absolute;
+  top: 3.4em;
+  left: 21em;
+  width: 58em;
+  height: 41.6em;
+  padding: 2.2em 2.6em 0;
+  border-radius: 2.4em 2.4em 7em 7em / 2.4em 2.4em 5em 5em;
+  background: var(--key-lo);
+  box-shadow: inset 0 0.3em 0.6em rgb(0 0 0 / 60%), 0 0.12em 0 rgb(255 255 255 / 12%);
+}
+
+.screen {
+  position: relative;
+  width: 52.8em;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 0.7em;
+  background: var(--glass);
+  color: var(--phosphor);
+}
+
+/* Content on the glass starts from normal text size, not the console's unit. */
+.screen > * { font-size: 16px; }
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px;
+  text-align: center;
+  font: 500 13px/18px var(--font-mono);
+}
+
+.message strong { font-weight: 500; }
+.message span { color: var(--phosphor-dim); }
+.message .bar { width: 96px; height: 6px; margin-top: 4px; overflow: hidden; border-radius: var(--radius-full); background: color-mix(in srgb, var(--phosphor) 20%, var(--glass)); }
+.bar::before { display: block; width: 60%; height: 100%; background: var(--phosphor); content: ''; }
+
+.plate {
+  position: absolute;
+  right: 0;
+  bottom: 1em;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  color: var(--shell-ink);
+}
+
+.plate span { font: 400 1.35em/1 var(--font-display); letter-spacing: -0.02em; }
+.plate svg { width: 1.6em; height: 1.6em; }
+
+.dpad { position: absolute; top: 13em; left: 4em; }
+.a,
+.b { position: absolute; }
+.a { top: 12.6em; right: 3.2em; }
+.b { top: 19em; right: 11.4em; }
+
+.system { position: absolute; bottom: 9.2em; display: grid; justify-items: center; gap: 0.7em; width: 5.8em; color: var(--print); }
+.system > span { font: 500 max(1.15em, 10px) / 1 var(--font-sans); white-space: nowrap; }
+.select { left: 4.2em; }
+.start { left: 11.6em; }
+.pill { position: relative; width: 5.6em; height: 1.9em; border-radius: var(--radius-full); }
+.pill::before { position: absolute; inset: -1.4em -0.4em; content: ''; }
+
+.grille { position: absolute; right: 6.4em; bottom: 8.6em; width: 9.8em; height: 5.4em; background: radial-gradient(circle, rgb(0 0 0 / 55%) 0 0.38em, transparent 0.42em) 0 0 / 1.96em 1.8em; }
+.serial { position: absolute; right: 0; bottom: 1.7em; left: 0; margin: 0; color: var(--print-2); font: 500 max(1.1em, 10px) / 1 var(--font-mono); text-align: center; }
+
+/* Print this small cannot be read, so a small console leaves it off. */
+@container (max-width: 640px) {
+  .system > span,
+  .serial { display: none; }
+}
+
+/* Only the screen, in the same elements. */
+.handheld[data-bare] { width: auto; height: auto; margin: 0; }
+.handheld[data-bare] .bezel { position: static; width: auto; height: auto; padding: 0; background: none; box-shadow: none; }
+.handheld[data-bare] .screen { width: 100%; border-radius: 0; }
+
+/* Keep a focused shoulder key tucked behind the body. */
+.handheld .shoulder:focus-visible { z-index: auto; }

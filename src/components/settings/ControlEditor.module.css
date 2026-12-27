@@ -1,18 +1,21 @@
-.editor { display: grid; gap: var(--space-4); }
+.editor { display: grid; gap: var(--space-4); margin-bottom: var(--space-4); padding-bottom: var(--space-6); box-shadow: 0 1px 0 var(--line); }
 .toolbar, .actions { display: flex; align-items: center; gap: var(--space-3); }
 .toolbar { justify-content: space-between; }.toolbar :global(.field) { width: 160px; }
-.segmented { display: flex; padding: var(--space-1); border-radius: var(--radius-default); background: var(--color-recessed); box-shadow: var(--shadow-border); }
-.segmented button { min-height: 36px; padding-inline: var(--space-3); border: 0; border-radius: 4px; background: transparent; color: var(--color-text-secondary); font: 500 13px/20px var(--font-sans); text-transform: capitalize; }
-.segmented button[aria-pressed="true"] { background: var(--color-surface); box-shadow: var(--shadow-border); color: var(--color-text-primary); }
-.segmented button:focus-visible, .control:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
-.instructions { color: var(--color-text-secondary); font-size: 12px; line-height: 18px; }
-.viewport { position: relative; overflow: hidden; justify-self: center; width: 100%; max-width: 620px; border-radius: var(--radius-card); background: #f2f2f2; box-shadow: var(--shadow-border); touch-action: none; user-select: none; }
+.segmented { display: flex; padding: var(--space-1); border-radius: var(--radius-control); background: var(--recess); }
+.segmented button { min-height: 44px; padding-inline: var(--space-3); border: 0; border-radius: var(--radius-key); background: transparent; color: var(--ink-2); font: 500 15px/20px var(--font-sans); text-transform: capitalize; }
+.segmented button[aria-pressed="true"] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
+.segmented button:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
+.instructions { color: var(--ink-2); font-size: 15px; line-height: 22px; }
+.viewport { position: relative; overflow: hidden; justify-self: center; width: 100%; max-width: 620px; border-radius: var(--radius-panel); background: var(--body); touch-action: none; user-select: none; }
 .viewport.portrait { width: min(100%, 360px); aspect-ratio: 9 / 16; }.viewport.landscape { aspect-ratio: 16 / 9; }
-.gameScreen { position: absolute; top: 4%; right: 5%; left: 5%; display: grid; height: 34%; place-items: center; border-radius: var(--radius-default); background: #171717; color: #8f8f8f; font: 500 11px/16px var(--font-mono); }
+.gameScreen { position: absolute; top: 4%; right: 5%; left: 5%; display: grid; height: 34%; place-items: center; border-radius: var(--radius-control); background: var(--glass); box-shadow: 0 0 0 1px var(--key-hi); color: var(--phosphor-dim); font: 400 13px/18px var(--font-mono); }
 .landscape .gameScreen { inset: 8% 18%; height: auto; }
-.control { --item-scale: 1; --safe-half-width: 36px; --safe-half-height: 20px; position: absolute; z-index: 2; top: clamp(calc(12px + var(--safe-half-height)), var(--item-y), calc(100% - 12px - var(--safe-half-height))); left: clamp(calc(12px + var(--safe-half-width)), var(--item-x), calc(100% - 12px - var(--safe-half-width))); display: grid; place-items: center; width: 72px; height: 40px; padding: 0; border: 0; border-radius: var(--radius-pill); background: #dedede; box-shadow: var(--shadow-border); color: var(--color-text-primary); font: 500 12px/1 var(--font-sans); opacity: var(--editor-opacity); transform: translate(-50%, -50%) scale(var(--item-scale)); touch-action: none; cursor: grab; }
-.control:active { cursor: grabbing; }.control.selected { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-accent); }
-.control.a, .control.b { width: 74px; height: 74px; border-radius: 50%; font-size: 14px; }.control.l, .control.r { width: 92px; height: 48px; }.control.start, .control.select { width: 84px; height: 46px; }.control.dpad { width: 132px; height: 132px; border-radius: var(--radius-default); background: transparent; box-shadow: none; font-size: 70px; line-height: 1; }.dpadShape { display: grid; width: 116px; height: 116px; place-items: center; color: #dedede; filter: drop-shadow(0 0 1px rgba(0,0,0,.3)); }
-.adjustments { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }.adjustments label { display: grid; grid-template-columns: 96px 1fr 48px; align-items: center; gap: var(--space-3); font-size: 13px; }.adjustments input { min-width: 0; accent-color: var(--color-accent); }.adjustments output { color: var(--color-text-secondary); font: 500 12px/16px var(--font-mono); text-align: right; }
+.control { --item-scale: 1; --safe-half-width: 36px; --safe-half-height: 20px; position: absolute; z-index: 2; top: clamp(calc(12px + var(--safe-half-height)), var(--item-y), calc(100% - 12px - var(--safe-half-height))); left: clamp(calc(12px + var(--safe-half-width)), var(--item-x), calc(100% - 12px - var(--safe-half-width))); display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-case); background: transparent; opacity: var(--editor-opacity); transform: translate(-50%, -50%) scale(var(--item-scale)); touch-action: none; cursor: grab; }
+.control:active { cursor: grabbing; }
+/* On top, so a key dropped over another can be picked up again. */
+.control.selected { z-index: 3; box-shadow: 0 0 0 4px var(--key-lo), 0 0 0 6px var(--shell-ink-2); }
+.control:focus-visible { outline: 3px solid var(--focus-shell); outline-offset: 5px; }
+.control.round { border-radius: 50%; }
+.adjustments { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }.adjustments label { display: grid; grid-template-columns: 112px 1fr 48px; align-items: center; gap: var(--space-3); font-size: 15px; }.adjustments input { min-width: 0; accent-color: var(--ink); }.adjustments output { color: var(--ink-2); font: 400 13px/18px var(--font-mono); text-align: right; }
 .actions span { flex: 1; }
 @media (max-width: 640px) { .toolbar { align-items: stretch; flex-direction: column; }.toolbar :global(.field) { width: 100%; }.segmented button { flex: 1; }.adjustments { grid-template-columns: 1fr; }.actions { flex-wrap: wrap; }.actions span { display: none; }.actions button { flex: 1 1 42%; } }

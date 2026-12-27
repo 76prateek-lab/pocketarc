@@ -3,8 +3,8 @@ import { DEFAULT_APP_SETTINGS, resolveGameSettings, validateAppSettings, validat
 
 describe('settings schema', () => {
   it('repairs missing and malformed global values', () => {
-    const repaired = validateAppSettings({ appearance: { theme: 'neon' }, general: { launchLastGame: 'yes', confirmRestart: false }, display: { screenFit: 'broken' }, touch: { opacity: 8, size: -4 }, audio: { masterVolume: Number.NaN, muted: 'no' }, keyboard: { A: 4 }, gamepad: { A: 99 } })
-    expect(repaired.appearance).toEqual({ theme: 'system' })
+    const repaired = validateAppSettings({ appearance: { theme: 'neon', shell: 'gold' }, general: { launchLastGame: 'yes', confirmRestart: false }, display: { screenFit: 'broken' }, touch: { opacity: 8, size: -4 }, audio: { masterVolume: Number.NaN, muted: 'no' }, keyboard: { A: 4 }, gamepad: { A: 99 } })
+    expect(repaired.appearance).toEqual({ theme: 'system', shell: 'graphite' })
     expect(repaired.general).toEqual({ launchLastGame: false, confirmRestart: false, keepAwake: true })
     expect(repaired.display.screenFit).toBe('contain')
     expect(repaired.touch).toMatchObject({ opacity: 1, size: .75 })

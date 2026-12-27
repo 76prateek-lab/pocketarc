@@ -14,7 +14,7 @@ describe('RomImportService', () => {
     const first = await service.importFile(new File(['test-rom'], 'my_game.gba'), progress)
     const duplicate = await service.importFile(new File(['test-rom'], 'copy.gba'), progress)
     expect(first.stage).toBe('Complete')
-    expect(duplicate).toMatchObject({ stage: 'Failed', message: 'Already in your library', duplicate: true })
+    expect(duplicate).toMatchObject({ stage: 'Failed', message: 'Already on your shelf', duplicate: true })
     expect(await database.games.count()).toBe(1)
     expect(await database.roms.count()).toBe(1)
     expect(progress.mock.calls.map(([item]) => item.stage)).toContain('Saving')

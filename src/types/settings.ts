@@ -6,8 +6,9 @@ export type FullscreenBehavior = 'app' | 'screen'
 export type TouchLayout = 'standard' | 'compact'
 export type DisplayFilter = 'original' | 'sharp' | 'smooth'
 export type ColorTheme = 'system' | 'light' | 'dark'
+export type ShellColor = 'graphite' | 'bone' | 'tide'
 export interface GeneralSettings { launchLastGame: boolean; confirmRestart: boolean; keepAwake: boolean }
-export interface AppearanceSettings { theme: ColorTheme }
+export interface AppearanceSettings { theme: ColorTheme; shell: ShellColor }
 export interface DisplaySettings { integerScaling: boolean; smoothFiltering: boolean; screenFit: ScreenFit; fullscreenBehavior: FullscreenBehavior; filter: DisplayFilter }
 export interface TouchSettings { showControls: boolean; opacity: number; size: number; haptics: boolean; layout: TouchLayout; layouts: TouchLayouts }
 export interface AudioSettings { masterVolume: number; muted: boolean }

@@ -98,9 +98,9 @@ host with the Pages URL Cloudflare gives you:
 ```text
 https://pocketarc.pages.dev/
 https://pocketarc.pages.dev/app
-https://pocketarc.pages.dev/app/library
+https://pocketarc.pages.dev/app
 https://pocketarc.pages.dev/app/settings
-https://pocketarc.pages.dev/app/storage
+https://pocketarc.pages.dev/app/saves
 ```
 
 All routes should load PocketArc, including after a hard refresh. Cloudflare
@@ -110,7 +110,7 @@ file.
 
 Then perform this short functional test:
 
-1. Open **Library** and confirm the seven trial games appear.
+1. Open **Shelf** and confirm the seven trial games appear.
 2. Choose a trial game and select its install/play action.
 3. Start the emulator and test keyboard or touch controls.
 4. Create a normal save or save state, then reload the page.

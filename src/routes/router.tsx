@@ -1,14 +1,12 @@
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
-import { LibraryPage } from '@/pages/LibraryPage/LibraryPage'
 import { routes } from '@/routes/routes'
 import { DesignSystemPreview } from '@/pages/DesignSystemPreview/DesignSystemPreview'
 import { AppLayout } from '@/layouts/AppLayout'
 import { GamePage } from '@/pages/GamePage/GamePage'
-import { StoragePage } from '@/pages/StoragePage/StoragePage'
 import { PlayPage } from '@/pages/PlayPage/PlayPage'
 import { SavesPage } from '@/pages/SavesPage/SavesPage'
 import { SettingsPage } from '@/pages/SettingsPage/SettingsPage'
-import { HomePage } from '@/pages/HomePage/HomePage'
+import { ShelfPage } from '@/pages/ShelfPage/ShelfPage'
 import { CopyrightPage, PrivacyPage, TermsPage } from '@/pages/LegalPage/LegalPage'
 import { AboutPage } from '@/pages/AboutPage/AboutPage'
 import { PlayLayout } from '@/layouts/PlayLayout'
@@ -25,11 +23,9 @@ export function AppRouter() {
       <Routes>
         <Route path={routes.landing} element={<LandingPage />} />
         <Route element={<AppLayout />}>
-          <Route path={routes.home} element={<HomePage />} />
-          <Route path={routes.library} element={<LibraryPage />} />
+          <Route path={routes.shelf} element={<ShelfPage />} />
           <Route path={routes.gamePattern} element={<GamePage />} />
           <Route path={routes.saves} element={<SavesPage />} />
-          <Route path={routes.storage} element={<StoragePage />} />
           <Route path={routes.settings} element={<SettingsPage />} />
           <Route path={routes.about} element={<AboutPage />} />
           <Route path={routes.copyright} element={<CopyrightPage />} />
@@ -39,11 +35,13 @@ export function AppRouter() {
         <Route element={<PlayLayout />}>
           <Route path={routes.playPattern} element={<PlayPage />} />
         </Route>
-        <Route path="/library" element={<Navigate replace to={routes.library} />} />
+        <Route path="/app/library" element={<Navigate replace to={routes.shelf} />} />
+        <Route path="/library" element={<Navigate replace to={routes.shelf} />} />
         <Route path="/game/:gameId" element={<LegacyGameRedirect destination="game" />} />
         <Route path="/play/:gameId" element={<LegacyGameRedirect destination="play" />} />
         <Route path="/saves" element={<Navigate replace to={routes.saves} />} />
-        <Route path="/storage" element={<Navigate replace to={routes.storage} />} />
+        <Route path="/app/storage" element={<Navigate replace to={routes.saves} />} />
+        <Route path="/storage" element={<Navigate replace to={routes.saves} />} />
         <Route path="/settings" element={<Navigate replace to={routes.settings} />} />
         {import.meta.env.DEV && <Route path={routes.designSystem} element={<DesignSystemPreview />} />}
       </Routes>

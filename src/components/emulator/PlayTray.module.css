@@ -1,0 +1,40 @@
+.backdrop { position: fixed; z-index: 20; inset: 0; display: none; background: rgb(13 16 17 / 56%); }
+.tray { z-index: 21; display: flex; width: 340px; min-height: 0; flex-direction: column; overflow: hidden; margin: 0 var(--space-6) var(--space-6) 0; border-radius: var(--radius-panel); background: var(--ground); color: var(--ink); }
+.tray > header { display: flex; min-height: 64px; align-items: center; gap: var(--space-1); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-6); }
+.tray > header:has(> :nth-child(3)) { padding-left: var(--space-2); }
+.tray h2 { flex: 1; font: 400 20px/26px var(--font-display); letter-spacing: -0.02em; }
+.scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px var(--space-4) max(var(--space-6), env(safe-area-inset-bottom)); }
+
+.menu { display: grid; gap: var(--space-4); }
+.group { display: grid; padding-top: var(--space-2); box-shadow: 0 -1px 0 var(--line); }
+.row { display: flex; width: 100%; min-height: 44px; align-items: center; gap: var(--space-3); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-key); background: transparent; color: var(--ink); cursor: pointer; font: 500 15px/20px var(--font-sans); text-align: left; }
+.row > span { flex: 1; }
+.row > svg { flex: none; color: var(--ink-2); }
+.row:hover:not(:disabled) { background: var(--recess); }
+.row:disabled { color: var(--ink-3); cursor: not-allowed; }
+.row:focus-visible,
+.speeds button:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px var(--focus); }
+.row kbd { min-width: 28px; padding: 2px 6px; border-radius: 6px; background: var(--recess); color: var(--ink-2); font: 400 13px/18px var(--font-mono); text-align: center; }
+
+.setting { display: flex; min-height: 52px; align-items: center; gap: var(--space-3); padding-inline: var(--space-2); font-size: 15px; font-weight: 500; line-height: 20px; }
+.setting > span { width: 64px; flex: none; }
+.setting input { width: 100%; min-width: 0; height: 44px; accent-color: var(--ink); }
+.setting input:focus-visible { outline: 3px solid var(--focus); }
+.setting output { min-width: 44px; color: var(--ink-2); font: 400 13px/20px var(--font-mono); text-align: right; }
+.speeds { display: flex; flex: 1; border-radius: var(--radius-control); background: var(--recess); }
+.speeds button { min-height: 44px; flex: 1; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--ink-2); cursor: pointer; font: 500 15px/20px var(--font-sans); }
+.speeds button[aria-pressed='true'] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
+.controller { display: flex; align-items: center; gap: var(--space-2); padding-inline: var(--space-2); color: var(--ink-2); font-size: 13px; line-height: 18px; }
+.slots { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.slots > li { list-style: none; }
+
+/* A finger has no use for keyboard hints. */
+@media (hover: none) { .row kbd { display: none; } }
+
+/* No room beside the game. */
+@media (max-width: 1000px), (hover: none), (max-height: 479px) {
+  .backdrop { display: block; }
+  .tray { position: fixed; right: 0; bottom: 0; left: 0; width: min(100%, 520px); max-height: min(86dvh, 720px); margin: 0 auto; border-radius: var(--radius-panel) var(--radius-panel) 0 0; animation: rise 180ms var(--motion-swift); }
+}
+@keyframes rise { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .tray { animation: none; } }

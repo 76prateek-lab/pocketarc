@@ -7,16 +7,18 @@ implementation lives in `src/styles` and `src/components/ui`.
 
 - `tokens.css` defines the color, spacing, radius, layout, shadow, focus, and
   motion values. Product code should use these variables instead of literals.
-- `typography.css` loads bundled Geist Sans and Geist Mono variable fonts and
-  defines the six approved typography classes.
+- `typography.css` loads the bundled Krona One, Geist and Geist Mono fonts and
+  defines the approved typography classes.
 - `reset.css` provides predictable sizing and reduced-motion behavior.
 - `global.css` applies the base canvas, text, selection, and focus behavior.
 - `utilities.css` contains layout and accessibility helpers.
 
-The interface is achromatic. Blue is reserved for interaction and visible
-focus. Status colors are restricted to the `StatusDot` primitive. Containers
-use shadow boundaries instead of CSS borders. Functional radii are limited to
-6px and 12px, with pill radii reserved for badges and switch tracks.
+The interface has two materials: hardware, which has depth and moves when
+pressed, and paper, which is flat. Ember orange marks the press that starts
+play. `tokens.test.ts` checks text and control contrast in both themes.
+
+The player's shell color comes from `appearance.shell`. Put `data-shell` on
+anything made of the shell and use `--body`, `--print` and `--print-focus`.
 
 PocketArc supports `system`, `light`, and `dark` appearance settings. Dark mode
 uses the same semantic color and elevation tokens through the
@@ -39,6 +41,17 @@ All interactive primitives expose semantic HTML, keyboard access, and visible
 focus. Dialogs and sheets close with Escape, contain keyboard focus while open,
 and restore focus when closed. Dropdown menus support Arrow Up, Arrow Down,
 Escape, and Tab behavior.
+
+## Hardware
+
+`@/components/hardware` exports `Handheld`, `HandheldMessage`, `Cartridge` and
+`TouchKey`. They draw the console and report key presses through `onAction`.
+They must not import the emulator or storage: a page passes the game frame in as
+children and connects `onAction` to `InputManager.touch`.
+
+Keys are drawn in em (`keys.module.css`), so the handheld, the touch controls
+and the touch layout editor share one drawing at different sizes.
+`TOUCH_KEY_SIZES` is the single source for touch sizes.
 
 ## Development preview
 

@@ -12,7 +12,7 @@ export function applyTheme(theme: ColorTheme) {
   const resolved = resolveTheme(theme)
   document.documentElement.dataset.theme = resolved
   document.documentElement.style.colorScheme = resolved
-  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#0A0A0A' : '#FAFAFA')
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#131617' : '#F1F3F2')
   try { localStorage.setItem(THEME_KEY, theme) } catch { /* IndexedDB remains the source of truth. */ }
   window.dispatchEvent(new CustomEvent('pocketgba-theme-change', { detail: resolved }))
   return resolved

@@ -21,8 +21,52 @@ const landscape: TouchControlLayout = {
 
 export const DEFAULT_TOUCH_LAYOUTS: TouchLayouts = { portrait, landscape }
 
+const LARGE = 1.18
+/** Phones too narrow for the usual spacing, which would put A over B and Select over Start. */
+export const SMALL_PHONE = '(max-width: 359px), (max-height: 359px)'
+type Places = Record<TouchOrientation, Partial<Record<TouchControlId, { x: number; y: number }>>>
+const SMALL_PHONE_PLACES: Places = {
+  portrait: { a: { x: .82, y: .35 }, b: { x: .655, y: .58 }, start: { x: .65, y: .82 }, select: { x: .35, y: .82 } },
+  landscape: { start: { x: .575, y: .87 }, select: { x: .425, y: .87 } },
+}
+const LARGE_PLACES: Places = {
+  portrait: { dpad: { x: .22, y: .457 }, a: { x: .82, y: .335 }, b: { x: .63, y: .575 }, start: { x: .645, y: .82 }, select: { x: .355, y: .82 } },
+  landscape: { start: { x: .575, y: .87 }, select: { x: .425, y: .87 } },
+}
+const LARGE_SMALL_PHONE_PLACES: Places = {
+  portrait: { dpad: { x: .22, y: .457 }, a: { x: .82, y: .32 }, b: { x: .67, y: .59 }, start: { x: .655, y: .82 }, select: { x: .345, y: .82 } },
+  landscape: { b: { x: .74, y: .78 }, start: { x: .565, y: .87 }, select: { x: .395, y: .87 } },
+}
+
+/**
+ * Spreads the preset keys so none touch: on small phones, and everywhere for the Large preset.
+ * Large is also held to the biggest size with room around it. A layout with any key moved by
+ * the player is returned as it is.
+ */
+export function fitTouchLayout(layout: TouchControlLayout, orientation: TouchOrientation, smallPhone: boolean): TouchControlLayout {
+  const large = isLarge(layout, orientation)
+  if (!isUntouched(layout, orientation) || (!large && !smallPhone)) return layout
+  if (!large) return place(layout, SMALL_PHONE_PLACES[orientation])
+  const spread = place(layout, (smallPhone ? LARGE_SMALL_PHONE_PLACES : LARGE_PLACES)[orientation])
+  const scale = smallPhone && orientation === 'portrait' ? 1.05 : 1.1
+  return mapLayout(spread, (position, id) => ({ ...position, scale: DEFAULT_TOUCH_LAYOUTS[orientation][id].scale * scale }))
+}
+
+/** The Large preset's spacing for another preset, for when the Size setting needs the room. */
+export function spreadTouchLayout(layout: TouchControlLayout, orientation: TouchOrientation, smallPhone: boolean): TouchControlLayout | undefined {
+  if (!isUntouched(layout, orientation) || isLarge(layout, orientation)) return undefined
+  return place(layout, (smallPhone ? LARGE_SMALL_PHONE_PLACES : LARGE_PLACES)[orientation])
+}
+
+function isUntouched(layout: TouchControlLayout, orientation: TouchOrientation) { const base = DEFAULT_TOUCH_LAYOUTS[orientation]; return TOUCH_CONTROL_IDS.every((id) => layout[id].x === base[id].x && layout[id].y === base[id].y) }
+function isLarge(layout: TouchControlLayout, orientation: TouchOrientation) { return TOUCH_CONTROL_IDS.every((id) => layout[id].scale === DEFAULT_TOUCH_LAYOUTS[orientation][id].scale * LARGE) }
+function place(layout: TouchControlLayout, places: Places[TouchOrientation]) { return mapLayout(layout, (position, id) => ({ ...position, ...places[id] })) }
+function mapLayout(layout: TouchControlLayout, mapper: (position: NormalizedControlPosition, id: TouchControlId) => NormalizedControlPosition) {
+  return Object.fromEntries(TOUCH_CONTROL_IDS.map((id) => [id, mapper(layout[id], id)])) as unknown as TouchControlLayout
+}
+
 export function presetTouchLayouts(preset: TouchPreset): TouchLayouts {
-  const scale = preset === 'compact' ? .82 : preset === 'large' ? 1.18 : 1
+  const scale = preset === 'compact' ? .82 : preset === 'large' ? LARGE : 1
   return mapLayouts(DEFAULT_TOUCH_LAYOUTS, (position) => ({ ...position, scale: clamp(position.scale * scale, .7, 1.3) }))
 }
 

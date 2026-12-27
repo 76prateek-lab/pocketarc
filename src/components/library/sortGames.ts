@@ -1,5 +1,6 @@
-import type { LibrarySort } from './LibraryToolbar'
 import type { Game } from '@/types/game'
+
+export type LibrarySort = 'recently-played' | 'recently-added' | 'a-z' | 'most-played'
 
 export function sortGames(games: Game[], sort: LibrarySort) {
   return [...games].sort((a, b) => {

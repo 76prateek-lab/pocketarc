@@ -1,25 +1,54 @@
+/* PocketArc design tokens. DESIGN.md explains when to use each one. */
 :root {
   color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
+  --font-display: 'Krona One', 'Arial Black', sans-serif;
   --font-sans: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace;
 
-  --color-background: #fafafa;
-  --color-canvas: #f3f3f1;
-  --color-surface: #ffffff;
-  --color-recessed: #f2f2f2;
-  --color-text-primary: #171717;
-  --color-text-secondary: #4d4d4d;
-  --color-text-muted: #8f8f8f;
-  --color-accent: #0072f5;
-  --color-focus: #005fcc;
-  --color-hover: #ebebeb;
-  --color-danger: #e5484d;
-  --color-success: #45a557;
-  --color-warning: #ff990a;
-  --color-line: rgb(0 0 0 / 10%);
+  /* Changes with the theme */
+  --ground: #f1f3f2;
+  --surface: #ffffff;
+  --recess: #e3e7e6;
+  --line: #cfd5d4;
+  --line-strong: #7a8488;
+  --ink: #14181a;
+  --ink-2: #454d51;
+  --ink-3: #596267;
+  --ember-text: #ad300f;
+  --shell-lo: #22282c;
+  --focus: #1a5fd0;
+  --ok: #1b6e47;
+  --warn: #7d5200;
+  --danger: #a80f3c;
+  --lift-case: 0 1px 2px rgba(20,24,26,0.2), 0 10px 20px -8px rgba(20,24,26,0.35);
+  --lift-shell: 0 2px 4px rgba(20,24,26,0.2), 0 40px 60px -24px rgba(20,24,26,0.45);
+  --lift-paper: 0 0 0 1px #cfd5d4, 0 16px 32px -12px rgba(20,24,26,0.25);
+
+  /* The same in both themes */
+  --ember: #f2542d;
+  --ember-deep: #a8310f;
+  --on-ember: #1c0a04;
+  --shell: #3a4248;
+  --shell-hi: #525c63;
+  --shell-ink: #eef1f1;
+  --shell-ink-2: #b9c1c5;
+  --shell-bone: #d9dad4;
+  --shell-tide: #1d5561;
+  --key: #1f2427;
+  --key-hi: #343b40;
+  --key-lo: #0d1011;
+  --glass: #0a100d;
+  --phosphor: #cdf3d2;
+  --phosphor-dim: #7fa587;
+  --contact: #dca63a;
+  --focus-shell: #d6e6ff;
+  --lift-key: inset 0 1px 0 rgba(255,255,255,0.16), 0 3px 0 #0d1011;
+  --lift-key-down: inset 0 1px 0 rgba(255,255,255,0.1), 0 1px 0 #0d1011;
+  --lift-ember: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 0 #a8310f;
+  --ember-hover: #ff6a43;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -33,41 +62,65 @@
   --space-24: 96px;
   --space-32: 128px;
 
-  --radius-default: 6px;
-  --radius-card: 12px;
-  --radius-pill: 9999px;
+  --radius-key: 8px;
+  --radius-control: 12px;
+  --radius-case: 16px;
+  --radius-panel: 24px;
+  --radius-shell: 44px;
+  --radius-full: 9999px;
 
   --page-width: 1200px;
   --page-width-wide: 1400px;
   --page-margin: 24px;
   --header-height: 64px;
 
-  --shadow-border: 0 0 0 1px rgb(0 0 0 / 8%);
-  --shadow-small: var(--shadow-border), 0 2px 2px rgb(0 0 0 / 4%);
-  --shadow-medium: var(--shadow-border), 0 2px 2px rgb(0 0 0 / 4%), 0 8px 8px -8px rgb(0 0 0 / 4%);
-  --shadow-modal: var(--shadow-border), 0 8px 16px -4px rgb(0 0 0 / 4%), 0 24px 32px -8px rgb(0 0 0 / 6%);
-  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #0072f5;
-
-  --motion-swift: cubic-bezier(0.175, 0.885, 0.32, 1.1);
-  --motion-fast: 160ms;
+  --focus-ring: 0 0 0 3px var(--ground), 0 0 0 6px var(--focus);
+  --motion-press: 60ms;
+  --motion-fast: 120ms;
+  --motion-swift: cubic-bezier(0.3, 0, 0.2, 1);
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-background: #0a0a0a;
-  --color-canvas: #0a0a0a;
-  --color-surface: #111111;
-  --color-recessed: #1a1a1a;
-  --color-text-primary: #ededed;
-  --color-text-secondary: #a1a1a1;
-  --color-text-muted: #737373;
-  --color-accent: #52a8ff;
-  --color-focus: #52a8ff;
-  --color-hover: #1f1f1f;
-  --color-line: rgb(255 255 255 / 12%);
-  --shadow-border: 0 0 0 1px rgb(255 255 255 / 12%);
-  --shadow-small: var(--shadow-border), 0 2px 3px rgb(0 0 0 / 32%);
-  --shadow-medium: var(--shadow-border), 0 2px 3px rgb(0 0 0 / 32%), 0 10px 18px -10px rgb(0 0 0 / 64%);
-  --shadow-modal: var(--shadow-border), 0 12px 24px -8px rgb(0 0 0 / 60%), 0 28px 48px -12px rgb(0 0 0 / 72%);
-  --focus-ring: 0 0 0 2px #111111, 0 0 0 4px #52a8ff;
+  --ground: #131617;
+  --surface: #1c2022;
+  --recess: #0c0e0f;
+  --line: #31373a;
+  --line-strong: #717b80;
+  --ink: #eff2f1;
+  --ink-2: #b3babd;
+  --ink-3: #8f989c;
+  --ember-text: #ff8a68;
+  --shell-lo: #1b2023;
+  --focus: #8fbcff;
+  --ok: #62cd95;
+  --warn: #eeb94f;
+  --danger: #ff8fa8;
+  --lift-case: 0 1px 2px rgba(0,0,0,0.5), 0 10px 20px -8px rgba(0,0,0,0.7);
+  --lift-shell: 0 2px 4px rgba(0,0,0,0.5), 0 40px 60px -24px rgba(0,0,0,0.9);
+  --lift-paper: 0 0 0 1px #31373a, 0 16px 32px -12px rgba(0,0,0,0.8);
+}
+
+/* The player's shell colour. Put data-shell on whatever is made of the shell. */
+[data-shell] {
+  --body: var(--shell);
+  --body-hi: var(--shell-hi);
+  --body-lo: var(--shell-lo);
+  --print: var(--shell-ink);
+  --print-2: var(--shell-ink-2);
+  --print-focus: var(--focus-shell);
+}
+[data-shell='bone'] {
+  --body: var(--shell-bone);
+  --body-hi: #e8e9e4;
+  --body-lo: #96978f;
+  --print: var(--key);
+  --print-2: #22282c;
+  --print-focus: var(--key);
+}
+[data-shell='tide'] {
+  --body: var(--shell-tide);
+  --body-hi: #2f6b78;
+  --body-lo: #113841;
+  --print-2: var(--shell-ink);
 }

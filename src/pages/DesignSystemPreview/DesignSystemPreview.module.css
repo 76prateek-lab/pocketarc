@@ -1,11 +1,16 @@
 .page { width: min(calc(100% - (var(--page-margin) * 2)), var(--page-width)); margin-inline: auto; padding-block: var(--space-16) var(--space-24); }
 .header { display: grid; gap: var(--space-3); margin-bottom: var(--space-16); }
-.header > p:last-child { color: var(--color-text-secondary); }
-.header > p:first-child { color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.header > p { color: var(--ink-2); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--space-4); margin: 0; padding: 0; color: var(--ink-2); font: 500 13px/18px var(--font-mono); list-style: none; }
+.swatches span { display: block; height: 48px; margin-bottom: var(--space-2); border-radius: var(--radius-key); box-shadow: inset 0 0 0 1px var(--line); }
 .section { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-8); align-items: start; margin-top: var(--space-8); }
-.surface { min-width: 0; padding: var(--space-6); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-border); }
+.surface { min-width: 0; padding: var(--space-6); border-radius: var(--radius-case); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .stack { display: grid; gap: var(--space-4); }
 .formGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
 @media (max-width: 768px) { .section { grid-template-columns: 1fr; gap: var(--space-3); } }
 @media (max-width: 600px) { .page { width: min(calc(100% - (var(--space-4) * 2)), var(--page-width)); padding-block: var(--space-10) var(--space-16); } .formGrid { grid-template-columns: 1fr; } .surface { padding: var(--space-4); } }
+.hardware { display: grid; gap: var(--space-8); margin-bottom: var(--space-16); }
+.cartridges { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+.cartridges li { display: grid; width: 144px; align-content: start; gap: var(--space-3); color: var(--ink-2); }
+.touchKeys { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); padding: var(--space-6); border-radius: var(--radius-panel); background: var(--shell); }

@@ -9,7 +9,7 @@ test('toggles and persists the application color theme', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await toggleTheme(page, 'Use dark mode')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0A0A0A')
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#131617')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await toggleTheme(page, 'Use light mode')

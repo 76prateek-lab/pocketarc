@@ -21,3 +21,9 @@ The distributed license text is available at
 `public/emulatorjs/licenses/mGBA-MPL-2.0.txt`.
 
 No BIOS or commercial ROM data is distributed with PocketArc.
+
+## Fonts
+
+PocketArc bundles Krona One (Yvonne Schüttler), Geist and Geist Mono (Vercel)
+through their Fontsource packages. All three are licensed under the SIL Open
+Font License 1.1.

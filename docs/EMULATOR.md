@@ -63,6 +63,8 @@ screenshots repository and remain local.
 
 ## Advanced local features
 
-PocketArc uses the bundled runtime's public `takeScreenshot`, `setFastForwardRatio`, `toggleFastForward`, `setCheat`, `resetCheat`, and `enableShader` paths. Fast-forward is intentionally limited to 1x, 2x, and 4x. Cheats live in their own versioned IndexedDB table keyed by game and never share the normal save or settings records. Display choices map only to bundled shaders: Original disables shaders, Sharp Pixels uses `2xScaleHQ.glslp`, and Smooth uses `bicubic`. An LCD-like option is hidden because the bundled shader set does not provide a restrained LCD preset.
+Screenshots and save slot pictures are drawn from the game canvas by `takePicture` in `frame.html`.
+
+PocketArc uses the bundled runtime's public `setFastForwardRatio`, `toggleFastForward`, `setCheat`, `resetCheat`, and `enableShader` paths. Fast-forward is intentionally limited to 1x, 2x, and 4x. Cheats live in their own versioned IndexedDB table keyed by game and never share the normal save or settings records. Display choices map only to bundled shaders: Original disables shaders, Sharp Pixels uses `2xScaleHQ.glslp`, and Smooth uses `bicubic`. An LCD-like option is hidden because the bundled shader set does not provide a restrained LCD preset.
 
 Rewind: **Deferred — current emulator adapter does not expose a stable rewind API.** EmulatorJS 4.2.3 contains internal rewind configuration and core bindings, but its adapter-facing manager does not expose a supported toggle with lifecycle guarantees. PocketArc does not call private runtime functions or fake rewind.

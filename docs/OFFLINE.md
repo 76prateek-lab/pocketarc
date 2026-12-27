@@ -6,7 +6,7 @@ manifest and Workbox service worker during production builds.
 ## Cached application resources
 
 Workbox precaches the HTML application shell, compiled JavaScript and CSS,
-self-hosted Geist fonts, application icons, and every required self-hosted
+self-hosted Krona One and Geist fonts, application icons, and every required self-hosted
 EmulatorJS/mGBA runtime file under `public/emulatorjs`. Navigation requests fall
 back to the cached application shell, allowing routes to reopen offline.
 
@@ -34,10 +34,10 @@ Add to Home Screen flow.
 ## Updates
 
 Service-worker updates use an explicit prompt. PocketArc reports “Update ready”
-and never activates a waiting worker automatically. Outside gameplay, the user
-can choose Update now. During an active emulator lifecycle, the action changes
-to Update after game; activation is deferred until `EmulatorManager` returns to
-`idle`. This prevents a new worker from reloading an active game.
+and never activates a waiting worker automatically. The notice, and the one that
+says PocketArc is ready offline, stay hidden until `EmulatorManager` returns to
+`idle`. Choosing Update now therefore never reloads an active game. The
+offline notice closes by itself after a few seconds; the update waits.
 
 Service-worker upgrades affect Cache Storage only. They do not clear or migrate
 IndexedDB, so installing an update does not intentionally remove ROMs or saves.
