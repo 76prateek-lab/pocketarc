@@ -11,6 +11,8 @@ export class InputManager {
   private sources = new Map<GameAction, Set<string>>()
   private controllerName?: string
   private listeners = new Set<() => void>()
+  private held: ReadonlySet<GameAction> = new Set()
+  private heldListeners = new Set<() => void>()
   private active = false
   private keyboardTargets = new Set<Window>()
 
@@ -30,6 +32,9 @@ export class InputManager {
   }
   stop() { this.active = false; this.keyboard?.stop(); this.gamepad?.stop(); window.removeEventListener('blur', this.releaseAll); document.removeEventListener('visibilitychange', this.visibility); this.releaseAll() }
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => this.listeners.delete(listener) }
+  /** The game keys held down right now by any source, for showing them pressed. */
+  subscribeHeld = (listener: () => void) => { this.heldListeners.add(listener); return () => { this.heldListeners.delete(listener) } }
+  heldSnapshot = () => this.held
   snapshot = () => ({ controllerName: this.controllerName, settings: this.settings })
   touch(action: GameAction, pressed: boolean, pointerId: number) { this.setAction(`touch:${pointerId}`, action, pressed) }
   attachKeyboardTarget(target: Window) { this.keyboardTargets.add(target); this.keyboard?.addTarget(target) }
@@ -44,9 +49,10 @@ export class InputManager {
     const wasPressed = holders.size > 0
     if (pressed) holders.add(source); else holders.delete(source)
     this.sources.set(action, holders)
-    if (wasPressed !== (holders.size > 0)) this.sink(action, holders.size > 0)
+    if (wasPressed !== (holders.size > 0)) { this.sink(action, holders.size > 0); this.updateHeld() }
   }
-  private releaseAll = () => { for (const [action, holders] of this.sources) { if (holders.size) this.sink(action, false); holders.clear() } }
+  private releaseAll = () => { for (const [action, holders] of this.sources) { if (holders.size) this.sink(action, false); holders.clear() } if (this.held.size) this.updateHeld() }
   private visibility = () => { if (document.visibilityState === 'hidden') this.releaseAll() }
+  private updateHeld() { this.held = new Set([...this.sources].filter(([, holders]) => holders.size > 0).map(([action]) => action)); for (const listener of this.heldListeners) listener() }
   private emit() { for (const listener of this.listeners) listener() }
 }

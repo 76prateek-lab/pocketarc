@@ -38,7 +38,7 @@ export class RomImportService {
       report('Checking')
       const hash = await sha256(bytes)
       if (await this.database.roms.where('hash').equals(hash).first()) {
-        const result = { fileName: file.name, stage: 'Failed' as const, message: 'Already in your library', duplicate: true }
+        const result = { fileName: file.name, stage: 'Failed' as const, message: 'Already on your shelf', duplicate: true }
         onProgress?.(result)
         return result
       }

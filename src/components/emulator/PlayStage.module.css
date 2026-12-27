@@ -1,0 +1,31 @@
+.well { position: relative; min-width: 0; min-height: 0; }
+.stage { position: absolute; inset: 0; background: var(--glass); }
+.mount,
+.mount :global(.pocketgba-emulator-frame) { display: block; width: 100%; height: 100%; border: 0; background: var(--glass); }
+
+.cover { position: absolute; z-index: 1; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-3); padding: var(--space-4); background: var(--glass); color: var(--phosphor); font: 400 15px/22px var(--font-mono); text-align: center; }
+.cover strong { font-weight: 500; }
+.cover > span { max-width: 44ch; color: var(--phosphor-dim); font-size: 13px; line-height: 18px; }
+.cover[data-paused] { background: color-mix(in srgb, var(--glass) 72%, transparent); }
+
+/* As large as fits: the handheld is 100 by 58, the game 3 by 2. */
+.well[data-mode='handheld'] { container-type: size; display: grid; place-items: center; margin: 0 var(--space-12) var(--space-10); }
+.well[data-mode='handheld'] .console { width: min(100cqw, 100cqh / 0.58, 1600px); }
+.well[data-mode='fill'] { container-type: size; display: grid; place-items: center; background: var(--glass); }
+.well[data-mode='fill'] .console { width: min(100cqw, 150cqh); }
+
+/* The phone is the console: glass and bezel above, keys on the shell below. */
+.well[data-mode='touch'] { display: flex; align-items: center; flex-direction: column; padding-top: var(--space-4); }
+.well[data-mode='touch'] .console { position: relative; width: min(100% - 16px, (100dvh - 420px) * 1.5); min-width: min(100% - 16px, 240px); flex: none; }
+.well[data-mode='touch'] .console::before { position: absolute; z-index: -1; top: -100vh; bottom: -12px; left: 50%; width: 100vw; border-radius: 0 0 28px 28px; background: var(--key-lo); box-shadow: 0 1px 0 rgb(255 255 255 / 14%); transform: translateX(-50%); content: ''; }
+.well[data-mode='touch'] .console > * { overflow: hidden; border-radius: 6px; }
+.plate { display: flex; flex: 1; align-items: center; gap: var(--space-2); margin: 0; color: var(--print-2); font: 400 14px/20px var(--font-display); letter-spacing: -0.02em; }
+
+@media (max-height: 740px) { .plate { display: none; } }
+@media (orientation: landscape) {
+  .well[data-mode='touch'] { justify-content: center; padding: 0; }
+  .well[data-mode='touch'] .console { width: min(100%, 150dvh); }
+  .well[data-mode='touch'] .console::before { display: none; }
+  .well[data-mode='touch'] .console > * { border-radius: 0; }
+  .plate { display: none; }
+}

@@ -1,0 +1,50 @@
+.panel { position: relative; isolation: isolate; padding-top: 44px; }
+
+/* The cartridge stands in its slot: the panel in front hides its lower half. */
+.peek { position: absolute; z-index: -1; top: 0; right: var(--space-16); }
+.cartridge { font-size: 13px; box-shadow: inset 0 0.08em 0 rgb(255 255 255 / 22%); }
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-6) var(--space-8) 28px var(--space-6);
+  border-radius: var(--radius-panel);
+  background: linear-gradient(175deg, var(--body-hi), var(--body) 18%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), inset 0 -4px 0 var(--body-lo), var(--lift-shell);
+  color: var(--print);
+}
+
+.bezel { padding: 14px 14px 20px; border-radius: 14px 14px 32px 32px; background: var(--key-lo); }
+.glass { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 4px; background: var(--glass); }
+.glass img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.glass p { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-1); padding: var(--space-4); color: var(--phosphor); font: 400 15px/20px var(--font-mono); text-align: center; }
+.glass strong { font-weight: 500; }
+.glass span { color: var(--phosphor-dim); font-size: 13px; }
+
+.info { min-width: 0; }
+.info h2 { overflow-wrap: anywhere; }
+.info p { margin-top: var(--space-3); color: var(--print-2); font-size: 15px; line-height: 22px; }
+.info .note { max-width: 52ch; font-size: 13px; line-height: 18px; }
+.info .error { color: var(--print); font-weight: 500; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-6); }
+.actions a:focus-visible,
+.actions button:not([role='menuitem']):focus-visible { outline: 3px solid var(--print-focus); outline-offset: 3px; }
+.actions button[aria-haspopup='menu'] { width: 56px; min-height: 56px; background: var(--key); box-shadow: var(--lift-key); color: var(--shell-ink); }
+.actions button[aria-haspopup='menu']:hover { background: var(--key-hi); }
+.actions button[aria-haspopup='menu']:active { transform: translateY(2px); box-shadow: var(--lift-key-down); }
+
+@media (max-width: 900px) {
+  .body { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: var(--space-4) var(--space-4) var(--space-6); }
+  .info { padding-inline: var(--space-2); }
+  .glass { max-height: 46dvh; width: 100%; }
+}
+@media (max-width: 600px) {
+  .peek { right: var(--space-8); }
+  .cartridge { font-size: 10px; }
+  .bezel { padding: 10px 10px 16px; border-radius: 12px 12px 26px 26px; }
+  .actions > :first-child { flex: 1 1 100%; }
+  .actions > :nth-child(2) { flex: 1 1 0; }
+}

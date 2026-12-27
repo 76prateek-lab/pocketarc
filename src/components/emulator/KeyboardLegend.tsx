@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Keyboard } from 'lucide-react'
 import { Button, Dialog } from '@/components/ui'
 import type { InputBinding, KeyboardMapping } from '@/input/inputTypes'
-import styles from './EmulatorShell.module.css'
+import { formatKey } from '@/input/formatKey'
+import styles from './KeyboardLegend.module.css'
 
 const GAME_CONTROLS: { action: InputBinding; label: string }[] = [
   { action: 'UP', label: 'Move up' },
@@ -18,33 +19,28 @@ const GAME_CONTROLS: { action: InputBinding; label: string }[] = [
 ]
 
 const SHORTCUTS: { action: InputBinding; label: string }[] = [
-  { action: 'QUICK_SAVE', label: 'Quick Save' },
-  { action: 'QUICK_LOAD', label: 'Quick Load' },
-  { action: 'FAST_FORWARD', label: 'Fast-forward' },
+  { action: 'QUICK_SAVE', label: 'Quick save' },
+  { action: 'QUICK_LOAD', label: 'Quick load' },
+  { action: 'FAST_FORWARD', label: 'Fast forward, while held' },
   { action: 'PAUSE', label: 'Pause' },
-  { action: 'FULLSCREEN', label: 'Fullscreen' },
-  { action: 'MENU', label: 'Quick Menu' },
+  { action: 'FULLSCREEN', label: 'Full screen' },
+  { action: 'MENU', label: 'Play menu' },
 ]
 
-export function KeyboardLegend({ mapping }: { mapping: KeyboardMapping }) {
+export function KeyboardLegend({ className, mapping }: { className?: string; mapping: KeyboardMapping }) {
   const [open, setOpen] = useState(false)
   return <>
-    <button type="button" className={styles.keyboardTrigger} aria-label="Show keyboard controls" aria-haspopup="dialog" onClick={() => setOpen(true)}><Keyboard size={17}/><span>Keyboard</span></button>
-    <Dialog open={open} onClose={() => setOpen(false)} title="Keyboard controls" description="Current controls for this game, including any custom mappings." footer={<Button onClick={() => setOpen(false)}>Done</Button>}>
-      <div className={styles.legendContent}>
-        <LegendSection title="Game controls" entries={GAME_CONTROLS} mapping={mapping}/>
+    <button type="button" className={className} aria-haspopup="dialog" onClick={() => setOpen(true)}><Keyboard size={18} aria-hidden="true"/><span>Keyboard keys</span></button>
+    <Dialog open={open} onClose={() => setOpen(false)} title="Keyboard keys" description="The keys for this game, with any changes you made." footer={<Button onClick={() => setOpen(false)}>Done</Button>}>
+      <div className={styles.content}>
+        <LegendSection title="Game" entries={GAME_CONTROLS} mapping={mapping}/>
         <LegendSection title="Shortcuts" entries={SHORTCUTS} mapping={mapping}/>
-        <p className={styles.legendHint}>Change these controls any time in Settings → Keyboard.</p>
+        <p className={styles.hint}>Change them in Settings.</p>
       </div>
     </Dialog>
   </>
 }
 
 function LegendSection({ entries, mapping, title }: { entries: { action: InputBinding; label: string }[]; mapping: KeyboardMapping; title: string }) {
-  return <section className={styles.legendSection}><h3>{title}</h3><dl className={styles.legendGrid}>{entries.map(({ action, label }) => <div className={styles.legendItem} key={action}><dt>{label}</dt><dd><kbd>{formatKey(mapping[action])}</kbd></dd></div>)}</dl></section>
-}
-
-function formatKey(code: string) {
-  const labels: Record<string, string> = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', ShiftLeft: 'Shift', ShiftRight: 'Shift', Space: 'Space', Escape: 'Esc', Enter: 'Enter' }
-  return labels[code] ?? code.replace(/^Key/, '').replace(/^Digit/, '')
+  return <section className={styles.section}><h3>{title}</h3><dl className={styles.keys}>{entries.map(({ action, label }) => <div key={action}><dt>{label}</dt><dd><kbd>{formatKey(mapping[action])}</kbd></dd></div>)}</dl></section>
 }

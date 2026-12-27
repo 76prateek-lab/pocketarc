@@ -13,11 +13,17 @@ production shell.
 
 ## Data and runtime boundaries
 
-Library and game-detail screens consume repository-backed `Game` records.
+The shelf (`/app`, which replaced separate Home and Library pages) and game screens consume repository-backed `Game` records.
 Components never query IndexedDB directly, and binary ROM/save payloads are
 kept outside React state. Runtime integration is isolated behind
 `EmulatorManager` and `EmulatorJSAdapter`; browser-level fullscreen, wake-lock,
 playtime, storage, and input behavior lives in application services.
+
+On the play page, `usePlaySession` owns one running game (launch, input,
+playtime, wake lock, cheats, tray) and `usePlaySize` owns handheld or full
+screen. The components in `src/components/emulator` only draw them. The frame
+in `public/emulatorjs/frame.html` runs a paused game for a moment when it is
+resized or photographed, because a paused canvas keeps no picture.
 
 Play sessions are append-only records with accumulated active duration. Each
 duration commit updates the associated game's library metadata in the same

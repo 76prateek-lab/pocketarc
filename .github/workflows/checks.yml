@@ -1,0 +1,66 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Chromium, browser: chromium, projects: --project=desktop-chromium --project=tablet-chromium --project=mobile-chromium }
+          - { name: Firefox, browser: firefox, projects: --project=desktop-firefox --headed, run: xvfb-run -a }
+          - { name: WebKit, browser: webkit, projects: --project=desktop-webkit --project=iphone-webkit --project=ipad-webkit }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      # Browsers can keep sound suspended when there is no output device, so give them a silent one.
+      - if: matrix.browser != 'chromium'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=silent
+          pactl set-default-sink silent
+          pactl info | grep 'Default Sink'
+      # Firefox only gets software WebGL with a display, so it runs in a virtual one.
+      - run: ${{ matrix.run }} npx playwright test ${{ matrix.projects }} --retries=1
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results-${{ matrix.browser }}
+          path: test-results
+          retention-days: 7

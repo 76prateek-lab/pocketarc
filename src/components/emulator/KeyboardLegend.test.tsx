@@ -6,9 +6,9 @@ import { KeyboardLegend } from './KeyboardLegend'
 describe('KeyboardLegend', () => {
   it('shows the current keyboard mapping in an accessible dialog', () => {
     render(<KeyboardLegend mapping={{ ...DEFAULT_KEYBOARD_MAPPING, A: 'KeyQ' }}/>)
-    fireEvent.click(screen.getByRole('button', { name: 'Show keyboard controls' }))
-    expect(screen.getByRole('dialog', { name: 'Keyboard controls' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Keyboard keys' }))
+    expect(screen.getByRole('dialog', { name: 'Keyboard keys' })).toBeVisible()
     expect(screen.getByText('A button').parentElement).toHaveTextContent('Q')
-    expect(screen.getByText('Quick Save').parentElement).toHaveTextContent('F5')
+    expect(screen.getByText('Quick save').parentElement).toHaveTextContent('F5')
   })
 })

@@ -6,8 +6,8 @@
 body {
   min-width: 320px;
   min-height: 100vh;
-  background: var(--color-canvas);
-  color: var(--color-text-primary);
+  background: var(--ground);
+  color: var(--ink);
   font-family: var(--font-sans);
 }
 
@@ -21,10 +21,6 @@ body {
 }
 
 ::selection {
-  background: #d9ebff;
-}
-
-:root[data-theme='dark'] ::selection {
-  background: #164b7d;
-  color: #ffffff;
+  background: var(--shell);
+  color: var(--shell-ink);
 }

@@ -17,6 +17,7 @@ describe('legal pages', () => {
     expect(screen.getByRole('heading', { name: 'Privacy Policy' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Information stored on your device' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Hosting and standard request logs' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Cloudflare Privacy Policy' })).toHaveAttribute('href', 'https://www.cloudflare.com/privacypolicy/')
     expect(screen.getByRole('heading', { name: 'Retention and your controls' })).toBeInTheDocument()
   })
 

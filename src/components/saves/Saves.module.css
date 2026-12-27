@@ -1,0 +1,57 @@
+.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6) var(--space-16); padding: var(--space-8); border-radius: var(--radius-panel); background: var(--recess); }
+.total { display: grid; align-content: start; gap: var(--space-3); }
+.total h2 { font: 500 17px/24px var(--font-sans); }
+.total strong { font: 400 32px/38px var(--font-display); letter-spacing: -0.03em; }
+.total p,
+.protect p { color: var(--ink-2); font-size: 15px; line-height: 22px; }
+.meter { height: 8px; overflow: hidden; margin-top: var(--space-2); border-radius: var(--radius-full); background: var(--ground); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.meter span { display: block; height: 100%; background: var(--ink); }
+
+.rows { margin: 0; }
+.rows div { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: var(--space-4); box-shadow: 0 1px 0 var(--line); }
+.rows div:last-child { box-shadow: none; }
+.rows dt { color: var(--ink-2); font-size: 15px; line-height: 20px; }
+.rows dd { margin: 0; font: 400 13px/20px var(--font-mono); text-align: right; }
+
+.protect { display: flex; grid-column: 1 / -1; align-items: center; gap: var(--space-3); padding-top: var(--space-6); box-shadow: 0 -1px 0 var(--line); }
+.protect svg { flex: none; color: var(--ink-2); }
+.protect p { flex: 1; }
+.protect button { flex: none; }
+.notice { grid-column: 1 / -1; color: var(--ink); font-size: 15px; font-weight: 500; line-height: 20px; }
+
+.game { display: grid; gap: var(--space-4); padding-block: var(--space-6); scroll-margin-top: calc(var(--header-height) + var(--space-4)); box-shadow: 0 1px 0 var(--line); }
+.game:first-child { padding-top: 0; }
+.gameHeader { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); }
+.cartridge { font-size: 6px; }
+.gameTitle h3 { font: 400 17px/24px var(--font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.gameTitle a { border-radius: 4px; color: inherit; text-decoration: none; }
+.gameTitle a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gameTitle p { margin-top: 2px; color: var(--ink-2); font-size: 15px; line-height: 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+
+.section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-6) var(--space-16); }
+.intro p { max-width: 40ch; margin-top: var(--space-2); color: var(--ink-2); font-size: 15px; line-height: 22px; }
+.backup { display: grid; gap: var(--space-4); }
+.backup fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.backup label { display: flex; min-height: 64px; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-2); box-shadow: 0 1px 0 var(--line); cursor: pointer; }
+.backup label:first-of-type { box-shadow: 0 -1px 0 var(--line), 0 1px 0 var(--line); }
+.backup label:hover { background: var(--recess); }
+.backup input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--ink); }
+.backup input:focus-visible { border-radius: 50%; box-shadow: var(--focus-ring); }
+.backup label > span { display: grid; gap: 2px; }
+.backup strong { font-size: 15px; font-weight: 500; line-height: 20px; }
+.backup label span span { color: var(--ink-2); font-size: 15px; line-height: 20px; }
+.conflicts { margin-top: var(--space-4); padding: var(--space-4); border-radius: var(--radius-control); background: var(--recess); font-size: 15px; line-height: 22px; }
+.conflicts strong { font-weight: 600; }
+
+@media (max-width: 760px) {
+  .panel { grid-template-columns: minmax(0, 1fr); padding: var(--space-6) var(--space-4); }
+  .protect { flex-wrap: wrap; }
+  .protect p { flex-basis: calc(100% - 32px); }
+  .protect button { flex: 1; }
+  .section { grid-template-columns: minmax(0, 1fr); }
+  .gameHeader { grid-template-columns: auto minmax(0, 1fr); }
+  .gameHeader .actions { grid-column: 1 / -1; }
+  .actions > button { flex: 1 1 auto; white-space: nowrap; }
+}

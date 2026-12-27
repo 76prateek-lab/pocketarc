@@ -20,6 +20,10 @@
           if (/wake lock.*(denied|not allowed)/i.test(text)) return;
           notify('error', text);
         };
+        // EmulatorJS builds its recording menu even though PocketArc hides it, and stops the game
+        // if the browser has no MediaRecorder. This one supports no formats, so nothing is recorded.
+        if (!('MediaRecorder' in window)) window.MediaRecorder = class { static isTypeSupported() { return false; } };
+
         window.addEventListener('error', (event) => reportRuntimeError(event.message));
         window.addEventListener('unhandledrejection', (event) => reportRuntimeError(event.reason?.message));
         window.addEventListener('message', (event) => {
@@ -112,36 +116,67 @@
           manager.loadSaveFiles();
         }
 
-        async function takeScreenshotSafely(timeout = 1500) {
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        // The canvas only holds its picture during the frame that drew it. A paused game
+        // draws nothing, so its loop runs for the moment it takes to paint one again.
+        async function whileDrawing(work) {
           const emulator = window.EJS_emulator;
-          let capture;
-          try {
-            capture = await Promise.race([
-              emulator.takeScreenshot('canvas', 'png', 1),
-              new Promise((resolve) => setTimeout(() => resolve(undefined), timeout)),
-            ]);
-          } catch {}
-          if (capture?.blob || capture?.screenshot) return capture;
-          const canvas = document.querySelector('canvas');
-          if (!canvas?.toDataURL) return undefined;
-          try {
-            const dataUrl = canvas.toDataURL('image/png');
-            const encoded = dataUrl.split(',')[1];
-            if (!encoded) return undefined;
-            const binary = atob(encoded); const bytes = new Uint8Array(binary.length);
-            for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
-            return { screenshot: bytes.buffer, format: 'png' };
-          } catch { return undefined; }
+          const manager = emulator?.gameManager;
+          if (emulator?.paused) manager?.toggleMainLoop?.(1);
+          try { return await work(); }
+          finally { if (emulator?.paused) manager?.toggleMainLoop?.(0); }
         }
+
+        // Asked for between frames, this runs after the emulator has drawn into the same frame.
+        async function nextDrawnFrame() {
+          await wait(0);
+          await Promise.race([new Promise((resolve) => requestAnimationFrame(resolve)), wait(250)]);
+        }
+
+        function copyPicture(canvas) {
+          const width = Math.min(canvas.width, Math.round(canvas.height * 1.5));
+          const height = Math.min(canvas.height, Math.round(canvas.width / 1.5));
+          const copy = document.createElement('canvas'); copy.width = width; copy.height = height;
+          const context = copy.getContext('2d', { alpha: false });
+          context.drawImage(canvas, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height, 0, 0, width, height);
+          const sample = document.createElement('canvas'); sample.width = 60; sample.height = 40;
+          const small = sample.getContext('2d', { alpha: false }); small.drawImage(copy, 0, 0, 60, 40);
+          const blank = small.getImageData(0, 0, 60, 40).data.every((value, index) => index % 4 === 3 || value === 0);
+          return { blank, copy };
+        }
+
+        /** The picture on the screen as a PNG. A game may really be showing black, so that is accepted in the end. */
+        function takePicture() {
+          return whileDrawing(async () => {
+            const canvas = document.querySelector('canvas');
+            if (!canvas?.width || !canvas.height) return undefined;
+            let picture;
+            for (let attempt = 0; attempt < 8; attempt += 1) {
+              await nextDrawnFrame();
+              picture = copyPicture(canvas);
+              if (!picture.blank) break;
+            }
+            return new Promise((resolve) => picture.copy.toBlob((blob) => resolve(blob || undefined), 'image/png'));
+          });
+        }
+
+        // Changing size clears the canvas, which would leave a paused game blank.
+        let redrawTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(redrawTimer);
+          redrawTimer = setTimeout(() => {
+            if (window.EJS_emulator?.paused) void whileDrawing(async () => { for (let frame = 0; frame < 4; frame += 1) await nextDrawnFrame(); });
+          }, 60);
+        });
 
         async function captureState(requestId) {
           try {
             const emulator = window.EJS_emulator;
             const state = copyBuffer(emulator.gameManager.getState());
-            const capture = await takeScreenshotSafely();
-            const image = capture?.blob || capture?.screenshot;
-            const screenshot = image instanceof Blob ? await image.arrayBuffer() : image ? copyBuffer(image) : undefined;
-            const payload = { channel: CHANNEL, type: 'state-captured', requestId, data: state, screenshot, screenshotType: image?.type || `image/${capture?.format || 'png'}` };
+            const image = await takePicture().catch(() => undefined);
+            const screenshot = await image?.arrayBuffer();
+            const payload = { channel: CHANNEL, type: 'state-captured', requestId, data: state, screenshot, screenshotType: 'image/png' };
             parent.postMessage(payload, location.origin, screenshot ? [state, screenshot] : [state]);
           } catch (error) {
             parent.postMessage({ channel: CHANNEL, type: 'state-error', requestId, detail: error?.message || 'Save state failed.' }, location.origin);
@@ -150,11 +185,10 @@
 
         async function captureScreenshot(requestId) {
           try {
-            const capture = await takeScreenshotSafely();
-            const image = capture?.blob || capture?.screenshot;
+            const image = await takePicture();
             if (!image) throw new Error('Screenshot data was unavailable.');
-            const data = image instanceof Blob ? await image.arrayBuffer() : copyBuffer(image);
-            parent.postMessage({ channel: CHANNEL, type: 'screenshot-captured', requestId, data, screenshotType: image?.type || `image/${capture?.format || 'png'}` }, location.origin, [data]);
+            const data = await image.arrayBuffer();
+            parent.postMessage({ channel: CHANNEL, type: 'screenshot-captured', requestId, data, screenshotType: 'image/png' }, location.origin, [data]);
           } catch (error) {
             parent.postMessage({ channel: CHANNEL, type: 'screenshot-error', requestId, detail: error?.message || 'Screenshot failed.' }, location.origin);
           }

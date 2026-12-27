@@ -67,149 +67,32 @@ Do not introduce additional state management, UI frameworks or CSS frameworks un
 
 ## Design rules
 
-Primary background:
+`DESIGN.md` holds the full rules. The ones that matter most:
 
-#FAFAFA
+* Two materials. Hardware (the handheld, keys, cartridges, the Play button) has
+  depth and moves when pressed. Paper (everything else) is flat.
+* Use tokens from `src/styles/tokens.css`. Do not write literal colors in
+  component styles.
+* `--ember` is for the A button, the one press that starts play, the selected switch and the
+  dot in the mark. Never a background or decoration.
+* Krona One for the name, page titles, game titles and key letters. Geist for
+  everything people read or operate. Geist Mono for file names, sizes and keys.
+* Font weights 400, 500 and 600 only. Krona One has one weight, 400.
+* Sentence case. No all-capitals labels and no small label above a heading.
+* Spacing uses multiples of 4px. Touch targets are at least 44px.
+* Focus uses `--focus-ring` on paper and `--focus-shell` on hardware.
+* Every text color meets 4.5:1 on its grounds in both themes.
+  `src/styles/tokens.test.ts` checks this; add a pair when you add a color.
+* No gradients except the lit edge of hardware. No glassmorphism, neon, pixel
+  fonts, hover scaling, floating or pulsing.
 
-Elevated background:
+## Landing page
 
-#FFFFFF
+The landing page at `/` follows the same design system as the app. It may be
+larger and bolder, but it uses the same colors, type and materials.
 
-Recessed background:
-
-#F2F2F2
-
-Primary text:
-
-#171717
-
-Secondary text:
-
-#4D4D4D
-
-Muted text:
-
-#8F8F8F
-
-Interactive accent:
-
-#0072F5
-
-Input focus:
-
-#005FCC
-
-Use Geist Sans for interface text.
-
-Use Geist Mono only for technical information where monospacing improves comprehension.
-
-Allowed font weights:
-
-400
-500
-600
-
-Never use 700 or higher.
-
-Default component radius:
-
-6px
-
-Card radius:
-
-12px
-
-Pill radius:
-
-9999px
-
-Spacing must use multiples of 4px.
-
-Primary spacing values:
-
-4
-8
-12
-16
-24
-32
-40
-48
-64
-96
-128
-
-Do not use normal CSS borders for cards or containers.
-
-Use:
-
-box-shadow: 0 0 0 1px rgba(0,0,0,.08);
-
-Use the focus ring:
-
-box-shadow:
-0 0 0 2px #fff,
-0 0 0 4px #0072F5;
-
-Color is functional, not decorative.
-
-Do not use gradients.
-
-Do not use glassmorphism.
-
-Do not use neon visual effects.
-
-Do not use large colored backgrounds.
-
-Do not use excessive shadows.
-
-Do not use exaggerated animations.
-
-Do not scale buttons on hover.
-
-Hover feedback should primarily use background and text-color changes.
-
-## Marketing landing page exception
-
-The strict visual restrictions in `DESIGN.md` remain authoritative for the PocketArc application UI.
-
-However, the public marketing landing page at `/` is allowed to use a more expressive premium-gaming visual language.
-
-Only for `/` and components inside `src/components/landing/`, the following are allowed:
-
-* subtle radial gradients
-* ambient colored light
-* restrained green/blue glow
-* layered shadows
-* translucent dark header surfaces
-* subtle backdrop blur
-* very small perspective transforms
-* slow ambient motion
-* richer dark tonal hierarchy
-
-The following are still prohibited:
-
-* RGB/rainbow gaming aesthetics
-* neon overload
-* pixel fonts
-* cartoon retro styling
-* giant colorful backgrounds
-* excessive glassmorphism
-* flashy animations
-* glow around every element
-* modifying the application UI design language
-
-The product application `/app` and all emulator, library, and settings screens must continue following `DESIGN.md` exactly.
-
-The landing page should feel:
-
-* premium
-* sleek
-* cinematic
-* modern gaming
-* luxury technology
-
-Do not apply these landing-page exceptions anywhere else.
+Public pages must not use publishers' box art or characters to promote
+PocketArc. Use the invented sample games in `src/components/landing` instead.
 
 ## Architecture rules
 

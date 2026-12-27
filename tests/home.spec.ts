@@ -10,13 +10,13 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
-test('separates the play-focused Home from the full Library and remains responsive', async ({ page }) => {
+test('shows the current game and the shelf together and remains responsive', async ({ page }) => {
   await page.goto('/app')
-  await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Home Demo' }).first()).toBeVisible()
-  await expect(page.getByText('Your library', { exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Home Demo' }).getByRole('button', { name: 'Download and play' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your shelf' })).toBeVisible()
 
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }, { width: 768, height: 1024 }, { width: 390, height: 844 }, { width: 360, height: 800 }]) {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }, { width: 768, height: 1024 }, { width: 390, height: 844 }, { width: 360, height: 800 }, { width: 320, height: 640 }]) {
     await page.setViewportSize(viewport)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${viewport.width}x${viewport.height} should not overflow`).toBe(true)
   }
@@ -24,25 +24,20 @@ test('separates the play-focused Home from the full Library and remains responsi
   await page.getByRole('button', { name: 'Open menu' }).click()
   const mobileMenu = page.getByRole('dialog', { name: 'Menu' })
   await expect(mobileMenu.getByRole('button', { name: 'Install PocketArc' })).toBeVisible()
-  await expect(mobileMenu.getByRole('link', { name: 'Settings' })).toBeVisible()
   await expect(mobileMenu.getByRole('link', { name: 'About' })).toBeVisible()
   await expect(mobileMenu.getByRole('link', { name: 'Copyright' })).toBeVisible()
   await expect(mobileMenu.getByRole('link', { name: 'Terms' })).toBeVisible()
   await expect(mobileMenu.getByRole('link', { name: 'Privacy' })).toBeVisible()
-  await expect(mobileMenu.getByRole('heading', { name: 'App details' })).toBeVisible()
-  await expect(mobileMenu).toContainText('EmulatorJS 4.2.3')
-  await expect(mobileMenu).toContainText('mGBA')
   await expect(mobileMenu.getByLabel('Powered by 7SP')).toBeVisible()
   await expect(mobileMenu.getByRole('img', { name: '7SP' })).toBeVisible()
   await page.getByRole('button', { name: 'Close sheet' }).click()
 
   const mobileNavigation = page.getByRole('navigation', { name: 'Mobile navigation' })
   await expect(mobileNavigation).toBeVisible()
-  await expect(mobileNavigation.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
-  await expect(mobileNavigation.getByRole('link', { name: 'Library' })).toBeVisible()
+  await expect(mobileNavigation.getByRole('link', { name: 'Shelf' })).toHaveAttribute('aria-current', 'page')
   await expect(mobileNavigation.getByRole('link', { name: 'Saves' })).toBeVisible()
-  await expect(mobileNavigation.getByRole('link', { name: 'Storage' })).toBeVisible()
-  await expect(mobileNavigation.getByRole('link', { name: 'Settings' })).toHaveCount(0)
+  await expect(mobileNavigation.getByRole('link', { name: 'Storage' })).toHaveCount(0)
+  await expect(mobileNavigation.getByRole('link', { name: 'Settings' })).toBeVisible()
 
   const footer = page.getByRole('contentinfo')
   await expect(footer).toBeHidden()
@@ -59,9 +54,10 @@ test('separates the play-focused Home from the full Library and remains responsi
   await expect(footerNavigation.getByRole('link', { name: 'Copyright' })).toBeVisible()
 
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Library' }).click()
-  await expect(page).toHaveURL(/\/library$/)
-  await expect(page.getByRole('textbox', { name: 'Search library' })).toBeVisible()
+  await mobileNavigation.getByRole('link', { name: 'Saves' }).click()
+  await expect(page).toHaveURL(/\/saves$/)
+  await mobileNavigation.getByRole('link', { name: 'Shelf' }).click()
+  await expect(page.getByRole('textbox', { name: 'Search games' })).toBeVisible()
   await expect(page.getByRole('combobox', { name: 'Filter games' })).toHaveCount(0)
 })
 

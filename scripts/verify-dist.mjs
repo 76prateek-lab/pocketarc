@@ -10,6 +10,9 @@ const cloudflareMaxFiles = 20_000
 const cloudflareMaxAssetSize = 25 * 1024 * 1024
 const requiredAssets = [
   'index.html',
+  '_headers',
+  'robots.txt',
+  'brand/share.png',
   'manifest.webmanifest',
   'sw.js',
   'icons/apple-touch-icon.png',

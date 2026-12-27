@@ -1,5 +1,6 @@
 export { Badge } from './Badge/Badge'
 export { Button } from './Button/Button'
+export { ButtonLink } from './Button/ButtonLink'
 export { Dialog } from './Dialog/Dialog'
 export { Dropdown, type DropdownItem } from './Dropdown/Dropdown'
 export { EmptyState } from './EmptyState/EmptyState'

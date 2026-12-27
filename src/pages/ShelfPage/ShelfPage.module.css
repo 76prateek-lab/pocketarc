@@ -1,0 +1,23 @@
+.page { position: relative; width: min(calc(100% - (var(--page-margin) * 2)), var(--page-width-wide)); margin-inline: auto; padding-block: var(--space-8) var(--space-24); }
+.shelf { display: grid; gap: var(--space-8); margin-top: var(--space-16); }
+
+.none { display: grid; min-height: 240px; place-content: center; justify-items: center; gap: var(--space-2); padding: var(--space-6); border-radius: var(--radius-panel); background: var(--recess); text-align: center; }
+.none h3 { font: 400 20px/26px var(--font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.none p { margin-bottom: var(--space-3); color: var(--ink-2); font-size: 16px; line-height: 24px; }
+
+.empty { display: grid; min-height: 60vh; align-content: center; justify-items: center; gap: var(--space-4); text-align: center; }
+.empty > p { max-width: 46ch; color: var(--ink-2); font-size: 17px; line-height: 26px; }
+.empty > button { margin-block: var(--space-2); }
+.empty > ul { width: min(100%, 560px); text-align: left; }
+.emptyArt { margin-bottom: var(--space-4); rotate: -5deg; }
+
+.drop { position: fixed; z-index: 60; inset: var(--space-4); display: grid; place-items: center; border: 3px dashed var(--focus); border-radius: var(--radius-panel); background: color-mix(in srgb, var(--ground) 92%, transparent); pointer-events: none; }
+.drop p { padding: var(--space-6); font: 400 20px/28px var(--font-display); letter-spacing: -0.02em; text-align: center; }
+
+.skeleton { display: grid; gap: var(--space-8); padding-top: 44px; }
+.skeleton > div:last-child { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--space-6); }
+
+@media (max-width: 760px) {
+  .page { width: calc(100% - (var(--space-4) * 2)); padding-block: var(--space-4) var(--space-12); }
+  .shelf { gap: var(--space-6); margin-top: var(--space-12); }
+}

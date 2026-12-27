@@ -1,0 +1,2 @@
+.page { display: grid; min-height: 60vh; align-content: center; justify-items: start; gap: var(--space-4); width: min(calc(100% - (var(--space-4) * 2)), 640px); margin-inline: auto; padding-block: var(--space-16); }
+.page p { margin-bottom: var(--space-4); color: var(--ink-2); font-size: 17px; line-height: 26px; }

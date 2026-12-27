@@ -1,0 +1,117 @@
+/* Keys are drawn in em so one set serves the handheld and the touch controls. The parent's font size sets the scale. */
+.key {
+  --key-depth: 0.4em;
+  --key-side: var(--key-lo);
+  --key-light: 18%;
+  --key-edge: transparent;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: var(--key);
+  box-shadow: inset 0 0.1em 0 rgb(255 255 255 / var(--key-light)), inset 0 0 0 1px var(--key-edge), 0 var(--key-depth) 0 var(--key-side);
+  color: var(--shell-ink);
+  font: inherit;
+  line-height: 1;
+  text-align: center;
+  touch-action: none;
+  transition: transform var(--motion-press), box-shadow var(--motion-press);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+}
+
+button.key { cursor: pointer; }
+.key > * { pointer-events: none; }
+
+@media (hover: hover) {
+  button.key:hover { background: var(--key-hi); }
+  button.a:hover { background: var(--ember-hover); }
+}
+
+button.key:active,
+.key[data-pressed] {
+  --key-depth: 0.15em;
+  --key-light: 10%;
+  transform: translateY(0.25em);
+}
+
+.key:focus-visible {
+  z-index: 3;
+  outline: 3px solid var(--print-focus, var(--focus-shell));
+  outline-offset: 3px;
+  box-shadow: inset 0 0.1em 0 rgb(255 255 255 / var(--key-light)), inset 0 0 0 1px var(--key-edge), 0 var(--key-depth) 0 var(--key-side);
+}
+
+.a,
+.b {
+  width: 7.4em;
+  height: 7.4em;
+  border-radius: 50%;
+}
+
+.a {
+  --key-side: var(--ember-deep);
+  --key-light: 35%;
+  background: var(--ember);
+  color: var(--on-ember);
+}
+
+.letter {
+  font: 400 2em/1 var(--font-display);
+}
+
+/* One cross, 15em square. The arms are flush, so they sink instead of moving on their own underside. */
+.dpad {
+  position: relative;
+  width: 15em;
+  height: 15em;
+}
+
+.dpad::before,
+.dpad::after {
+  position: absolute;
+  border-radius: 1.3em;
+  background: var(--key-lo);
+  content: '';
+}
+
+.dpad::before { inset: -0.3em 4.7em -0.6em; }
+.dpad::after { inset: 4.7em -0.3em 4.4em; }
+
+.arm,
+.hub {
+  position: absolute;
+  z-index: 1;
+  width: 5em;
+  height: 5em;
+  background: var(--key);
+}
+
+.arm { box-shadow: inset 0 0.1em 0 rgb(255 255 255 / var(--key-light)); }
+.arm:focus-visible { box-shadow: none; outline-offset: -3px; }
+button.arm:active,
+.arm[data-pressed] { background: var(--key-lo); transform: none; }
+.arm svg { width: 1.8em; height: 1.8em; fill: currentColor; opacity: 0.75; }
+.up { top: 0; left: 5em; border-radius: 1.1em 1.1em 0 0; }
+.down { bottom: 0; left: 5em; border-radius: 0 0 1.1em 1.1em; }
+.left { top: 5em; left: 0; border-radius: 1.1em 0 0 1.1em; }
+.right { top: 5em; right: 0; border-radius: 0 1.1em 1.1em 0; }
+.hub { top: 5em; left: 5em; }
+.hub::after { position: absolute; inset: 1.3em; border-radius: 50%; background: var(--key-lo); content: ''; }
+
+/* Touch keys: 10px per em, except the D-pad, which fills the 132px the saved layouts expect. */
+.touch { font-size: 10px; }
+.touch .dpad { font-size: 8.8px; }
+/* A thin edge keeps dark keys visible when they sit on black instead of on a shell. */
+.touch .key { --key-edge: var(--key-hi); }
+.touch .a { --key-edge: transparent; }
+.touch .dpad::before,
+.touch .dpad::after { box-shadow: 0 0 0 1px var(--key-hi); }
+.shoulder { width: 9.2em; height: 4.8em; border-radius: 1.6em; }
+.shoulder .letter { font-size: 1.5em; }
+.system { width: 8.4em; height: 4.6em; border-radius: 9999px; }
+.word { font: 500 1.3em/1 var(--font-sans); }
