@@ -47,6 +47,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      # Firefox keeps sound suspended when there is no output device, so give it a silent one.
+      - if: matrix.browser == 'firefox'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=silent
+          pactl set-default-sink silent
+          pactl info | grep 'Default Sink'
       # Firefox only gets software WebGL with a display, so it runs in a virtual one.
       - run: ${{ matrix.run }} npx playwright test ${{ matrix.projects }} --retries=1
       - uses: actions/upload-artifact@v4
